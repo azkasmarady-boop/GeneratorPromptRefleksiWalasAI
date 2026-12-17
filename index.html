@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Generator Paket Laporan Refleksi Siswa &amp; Orang Tua</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandBlue: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#172554',
+            },
+            brandYellow: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Latar belakang bernuansa digitalisasi modern yang lembut dengan gradasi biru langit, indigo pucat, dan pola grid/titik halus */
+    .digital-bg {
+      background-color: #eef4ff;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(250, 204, 21, 0.11) 0%, transparent 48%),
+        linear-gradient(160deg, #f3f7ff 0%, #eaf1fe 48%, #e4ecfc 100%);
+      position: relative;
+    }
+
+    .digital-bg::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+        radial-gradient(rgba(30, 64, 175, 0.12) 1px, transparent 1px);
+      background-size: 32px 32px, 32px 32px, 16px 16px;
+      background-position: 0 0, 0 0, 8px 8px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35));
+    }
+
+    .digital-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Kustomisasi scrollbar agar tampak bersih dan selaras dengan tema biru-putih-kuning */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body class="digital-bg text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+  <!-- Notifikasi Toast (menggantikan alert bawaan browser) -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"
+    aria-live="polite"
+  ></div>
+
+  <!-- Header Utama & Bar Kode Akses di Bagian Atas -->
+  <header class="bg-gradient-to-r from-brandBlue-900 via-brandBlue-800 to-brandBlue-700 text-white border-b-4 border-brandYellow-400 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="text-base sm:text-lg lg:text-xl font-extrabold tracking-wide text-brandYellow-400 drop-shadow-sm">
+            Developer Z. ASMARADY
+          </p>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandYellow-400/20 border border-brandYellow-300/50 text-brandYellow-200 text-xs font-semibold tracking-wide">
+            <svg class="w-4 h-4 text-brandYellow-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>GENERATOR PROMPT TERSTRUKTUR &bull; 4 HALAMAN PER PESERTA DIDIK</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+            Prompt Generator Paket Laporan Refleksi Siswa &amp; Orang Tua
+          </h1>
+          <p class="text-sm text-blue-100 max-w-3xl">
+            Adaptasi otomatis peran, terminologi jenjang, kriteria ketuntasan, dan format laporan individual (<span class="font-semibold text-brandYellow-300">.docx</span>) berbasis dokumen leger rapor.
+          </p>
+        </div>
+
+        <!-- Tombol Aksi Cepat di Header -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            id="btnResetDefault"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/25 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-brandYellow-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Reset ke Default SMA MELAWI</span>
+          </button>
+          <button
+            type="button"
+            id="btnCopyTop"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-brandYellow-400 hover:bg-brandYellow-300 text-brandBlue-950 shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Salin Prompt</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar Kontrol Kode Akses / Password di Bagian Atas -->
+      <div class="rounded-xl bg-brandBlue-950/75 border border-brandYellow-400/40 px-3.5 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="accessStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-brandYellow-300">
+            Kode Akses / Password
+          </span>
+          <span id="accessStatusText" class="text-xs font-medium text-blue-100">
+            Terkunci
+          </span>
+        </div>
+
+        <form id="topAccessForm" class="flex flex-wrap items-center gap-2">
+          <div class="relative flex items-center">
+            <input
+              type="password"
+              id="inputTopAccessCode"
+              autocomplete="off"
+              aria-label="Kode Akses atau Password"
+              class="w-44 sm:w-56 pl-3 pr-9 py-1.5 rounded-lg bg-white text-slate-900 border border-slate-300 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brandYellow-400"
+              placeholder="Masukkan kode akses"
+            />
+            <button
+              type="button"
+              id="btnToggleTopPassword"
+              aria-label="Tampilkan atau sembunyikan password"
+              class="absolute right-2 p-1 rounded text-slate-500 hover:text-brandBlue-800 transition cursor-pointer"
+            >
+              <svg id="topIconEyeOpen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg id="topIconEyeClosed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            id="btnUnlockAccess"
+            class="px-3.5 py-1.5 rounded-lg bg-brandYellow-400 hover:bg-brandYellow-300 text-brandBlue-950 text-xs sm:text-sm font-extrabold transition cursor-pointer"
+          >
+            Buka Akses
+          </button>
+
+          <button
+            type="button"
+            id="btnLockAccess"
+            class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            Kunci Kembali
+          </button>
+        </form>
+      </div>
+      <p id="topAccessFeedback" class="text-xs font-semibold text-amber-200 hidden" role="alert"></p>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main id="appMainContent" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- 1. Pemilih Jenjang Sekolah Interaktif -->
+    <section aria-labelledby="headingJenjang" class="bg-white rounded-2xl border border-blue-100 shadow-sm p-4 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+          <h2 id="headingJenjang" class="text-base sm:text-lg font-bold text-brandBlue-950 flex items-center gap-2">
+            <span class="w-2.5 h-6 rounded-full bg-brandYellow-400 inline-block"></span>
+            1. Pilih Jenjang Pendidikan
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Klik salah satu jenjang untuk menyesuaikan peran, istilah penilaian, kriteria ketuntasan, dan format laporan.
+          </p>
+        </div>
+        <span id="activeJenjangBadge" class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-brandBlue-50 text-brandBlue-800 border border-brandBlue-200">
+          Aktif: SMA / SMK / MA
+        </span>
+      </div>
+
+      <div id="jenjangGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Tombol jenjang dirender otomatis via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Grid Utama: Kolom Kiri (Form & Konfigurasi) + Kolom Kanan (Pratinjau Prompt & Struktur 4 Halaman) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Kolom Kiri: Form DATA TETAP & Opsi Konfigurasi -->
+      <section aria-labelledby="headingForm" class="lg:col-span-5 space-y-6">
+        <div class="bg-white rounded-2xl border border-blue-100 shadow-sm p-4 sm:p-6 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 id="headingForm" class="text-base sm:text-lg font-bold text-brandBlue-950 flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-brandBlue-600 inline-block"></span>
+              2. DATA TETAP &amp; Konfigurasi Prompt
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Lengkapi identitas satuan pendidikan dan parameter penilaian. Perubahan langsung memperbarui prompt.
+            </p>
+          </div>
+
+          <!-- Toggle Penyesuaian Istilah Otomatis per Jenjang -->
+          <div class="rounded-xl bg-brandBlue-50/80 border border-brandBlue-200 p-3.5">
+            <label class="flex items-start justify-between gap-3 cursor-pointer select-none">
+              <div class="space-y-0.5">
+                <span class="text-sm font-bold text-brandBlue-950 block">
+                  Penyesuaian Istilah Otomatis per Jenjang
+                </span>
+                <span class="text-xs text-brandBlue-800 block leading-relaxed">
+                  Menyelaraskan istilah peran, pendamping, komponen belajar, dan kriteria ketuntasan sesuai jenjang terpilih.
+                </span>
+              </div>
+              <div class="relative inline-flex items-center shrink-0 mt-0.5">
+                <input type="checkbox" id="toggleAutoTerms" class="sr-only peer" checked />
+                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brandYellow-400 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brandBlue-700"></div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Input Field DATA TETAP -->
+          <div class="space-y-4">
+            <div>
+              <label for="inputSekolah" id="labelSekolah" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Nama Sekolah / Institusi
+              </label>
+              <input
+                type="text"
+                id="inputSekolah"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition"
+                placeholder="Contoh: SMA MELAWI"
+              />
+            </div>
+
+            <div>
+              <label for="inputAlamat" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Alamat
+              </label>
+              <input
+                type="text"
+                id="inputAlamat"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition"
+                placeholder="Masukkan alamat lengkap"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="inputSemester" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Semester
+                </label>
+                <select
+                  id="inputSemester"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition cursor-pointer"
+                >
+                  <option value="Ganjil">Ganjil</option>
+                  <option value="Genap">Genap</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inputTahunPelajaran" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Tahun Pelajaran / Akademik
+                </label>
+                <input
+                  type="text"
+                  id="inputTahunPelajaran"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition"
+                  placeholder="Contoh: 2026/2027"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="inputKelas" id="labelKelas" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Kelas / Rombel
+                </label>
+                <select
+                  id="inputKelas"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition cursor-pointer"
+                ></select>
+                <input
+                  type="text"
+                  id="inputKelasCustom"
+                  class="mt-2 w-full px-3 py-2 rounded-xl border border-brandBlue-300 bg-brandBlue-50/50 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition hidden"
+                  placeholder="Ketik nama kelas/rombel kustom..."
+                />
+              </div>
+
+              <div>
+                <label for="inputWali" id="labelWali" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Wali Kelas / Pembimbing
+                </label>
+                <select
+                  id="inputWali"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition cursor-pointer"
+                ></select>
+                <input
+                  type="text"
+                  id="inputWaliCustom"
+                  class="mt-2 w-full px-3 py-2 rounded-xl border border-brandBlue-300 bg-brandBlue-50/50 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition hidden"
+                  placeholder="Ketik nama wali kelas/pembimbing kustom..."
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="inputKriteriaLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Jenis Kriteria Ketuntasan
+                </label>
+                <input
+                  type="text"
+                  id="inputKriteriaLabel"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition"
+                  placeholder="Contoh: KKTP / KKM / Indikator"
+                />
+              </div>
+
+              <div>
+                <label for="inputKriteriaNilai" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Nilai / Acuan Ketuntasan
+                </label>
+                <input
+                  type="text"
+                  id="inputKriteriaNilai"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition"
+                  placeholder="Contoh: 75 atau Berkembang Sesuai Harapan"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="inputFormatOutput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Format Output &amp; Paket Laporan
+              </label>
+              <input
+                type="text"
+                id="inputFormatOutput"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition"
+                placeholder="Contoh: Microsoft Word (.docx) - Paket Laporan Refleksi Individual (4 Halaman/Siswa)"
+              />
+              <div class="mt-2.5">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Jumlah Halaman per Peserta Didik
+                </span>
+                <div id="pageCountSelector" class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Pilihan jumlah halaman per peserta didik">
+                  <button
+                    type="button"
+                    data-page-count="1"
+                    class="page-count-btn px-3 py-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-slate-50 hover:bg-brandBlue-50 text-slate-700 border-slate-200"
+                  >
+                    1 Halaman
+                  </button>
+                  <button
+                    type="button"
+                    data-page-count="2"
+                    class="page-count-btn px-3 py-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-slate-50 hover:bg-brandBlue-50 text-slate-700 border-slate-200"
+                  >
+                    2 Halaman
+                  </button>
+                  <button
+                    type="button"
+                    data-page-count="3"
+                    class="page-count-btn px-3 py-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-slate-50 hover:bg-brandBlue-50 text-slate-700 border-slate-200"
+                  >
+                    3 Halaman
+                  </button>
+                  <button
+                    type="button"
+                    data-page-count="4"
+                    class="page-count-btn px-3 py-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-brandBlue-800 text-white border-brandYellow-400 shadow-sm"
+                  >
+                    4 Halaman
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="inputExtraInstructions" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Instruksi Tambahan Khusus (Opsional)
+              </label>
+              <textarea
+                id="inputExtraInstructions"
+                rows="3"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition resize-y"
+                placeholder="Contoh: Sertakan catatan persiapan kelulusan/SNBP/UTBK atau penyesuaian bahasa ramah anak..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Tab Pratinjau Prompt Lengkap & Ringkasan Struktur 4 Halaman -->
+      <section aria-labelledby="headingPreview" class="lg:col-span-7 space-y-6">
+        <div class="bg-white rounded-2xl border border-blue-100 shadow-sm overflow-hidden">
+          <!-- Bar Tab Atas -->
+          <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Mode Pratinjau">
+              <button
+                type="button"
+                id="tabPrompt"
+                role="tab"
+                aria-selected="true"
+                class="px-4 py-2.5 rounded-t-xl text-sm font-bold bg-white text-brandBlue-900 border-t border-l border-r border-slate-200 -mb-px flex items-center gap-2 cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-brandBlue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+                <span>Pratinjau Prompt Lengkap</span>
+              </button>
+
+              <button
+                type="button"
+                id="tabStructure"
+                role="tab"
+                aria-selected="false"
+                class="px-4 py-2.5 rounded-t-xl text-sm font-semibold text-slate-600 hover:text-brandBlue-800 hover:bg-white/60 transition flex items-center gap-2 cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-brandYellow-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+                <span id="tabStructureLabel">Struktur 4 Halaman / Peserta</span>
+              </button>
+
+              <button
+                type="button"
+                id="tabReview"
+                role="tab"
+                aria-selected="false"
+                class="px-4 py-2.5 rounded-t-xl text-sm font-semibold text-slate-600 hover:text-brandBlue-800 hover:bg-white/60 transition flex items-center gap-2 cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-brandBlue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <span>Peninjauan Hasil</span>
+              </button>
+            </div>
+
+            <!-- Statistik Karakter / Kata -->
+            <div id="promptStats" class="text-xs text-slate-500 pb-2 sm:pb-0 font-mono">
+              0 karakter &bull; 0 kata
+            </div>
+          </div>
+
+          <!-- Panel 1: Pratinjau Prompt Lengkap -->
+          <div id="panelPrompt" role="tabpanel" class="p-4 sm:p-6 space-y-4">
+            <!-- Toolbar Aksi Praktis -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-brandBlue-50/70 border border-brandBlue-100 rounded-xl p-3">
+              <div class="flex items-center gap-2 text-xs font-semibold text-brandBlue-900">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-brandYellow-400 ring-2 ring-brandYellow-200"></span>
+                <span>Prompt siap disalin ke asisten AI untuk mengolah file Excel leger menjadi .docx</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  id="btnCopyPrompt"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-brandBlue-700 hover:bg-brandBlue-800 text-white shadow-sm transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4 text-brandYellow-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Salin Prompt</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Area Teks Prompt Lengkap -->
+            <div class="relative rounded-xl border border-slate-200 bg-slate-900 text-slate-100 overflow-hidden">
+              <div class="flex items-center justify-between px-4 py-2 bg-brandBlue-950 border-b border-slate-800 text-xs text-blue-200">
+                <span class="font-mono font-medium">PROMPT_PAKET_LAPORAN_REFLEKSI.md</span>
+                <span class="px-2 py-0.5 rounded bg-brandYellow-400/20 text-brandYellow-300 font-semibold">
+                  Dapat Diedit / Disalin Langsung
+                </span>
+              </div>
+              <textarea
+                id="promptOutput"
+                rows="26"
+                aria-label="Hasil Pratinjau Prompt Lengkap"
+                class="w-full p-4 sm:p-5 bg-slate-900 text-slate-100 font-mono text-xs sm:text-[13px] leading-relaxed focus:outline-none resize-y"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Panel 2: Ringkasan Struktur Halaman per Peserta Didik -->
+          <div id="panelStructure" role="tabpanel" class="p-4 sm:p-6 space-y-4 hidden">
+            <div class="rounded-xl bg-brandYellow-50 border border-brandYellow-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 id="structureHeadingTitle" class="text-sm font-bold text-brandBlue-950">
+                  Arsitektur Paket Laporan Individual (Tepat 4 Halaman per Peserta Didik)
+                </h3>
+                <p id="structureJenjangDesc" class="text-xs text-slate-700 mt-0.5">
+                  Setiap peserta didik mendapatkan 4 halaman terstruktur, siap cetak (A4 portrait) dan dapat diedit dalam format .docx.
+                </p>
+              </div>
+              <span id="structureBadgeRight" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-brandBlue-800 text-brandYellow-300 shrink-0">
+                A4 Portrait &bull; 4 Hal/Peserta
+              </span>
+            </div>
+
+            <div id="structureCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Kartu halaman dirender otomatis oleh JavaScript -->
+            </div>
+          </div>
+
+          <!-- Panel 3: Peninjauan Hasil / Pratinjau Dokumen Laporan & Kesiapan Prompt -->
+          <div id="panelReview" role="tabpanel" class="p-4 sm:p-6 space-y-5 hidden">
+            <div class="rounded-xl bg-brandBlue-50 border border-brandBlue-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-brandBlue-950">
+                  Peninjauan Konfigurasi &amp; Pratinjau Contoh Halaman Laporan
+                </h3>
+                <p class="text-xs text-slate-700 mt-0.5">
+                  Periksa kelengkapan DATA TETAP, validasi aturan prompt, dan pratinjau visual mockup dokumen laporan yang akan dihasilkan AI.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="btnCopyFromReview"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-brandBlue-700 hover:bg-brandBlue-800 text-white shadow-sm transition cursor-pointer shrink-0"
+              >
+                <svg class="w-4 h-4 text-brandYellow-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Salin Prompt</span>
+              </button>
+            </div>
+
+            <!-- Ringkasan Kartu Status Peninjauan -->
+            <div id="reviewSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Diisi otomatis via JavaScript -->
+            </div>
+
+            <!-- Checklist Validasi Kesiapan Prompt -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-brandBlue-950">
+                  Pemeriksaan Kesiapan Prompt &amp; Data
+                </h4>
+                <span id="reviewReadinessBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  Siap Digunakan
+                </span>
+              </div>
+              <ul id="reviewChecklist" class="space-y-1.5 text-xs text-slate-700">
+                <!-- Diisi otomatis via JavaScript -->
+              </ul>
+            </div>
+
+            <!-- Pratinjau Mockup Halaman Dokumen Laporan -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-brandBlue-950">
+                  Pratinjau Mockup Dokumen Laporan (.docx)
+                </h4>
+                <span id="reviewMockupMeta" class="text-[11px] font-mono text-slate-500">
+                  Semester Ganjil • 4 Halaman/Peserta
+                </span>
+              </div>
+              <div id="reviewMockupPages" class="space-y-4">
+                <!-- Diisi otomatis via JavaScript -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brandBlue-950 text-blue-200 border-t border-brandBlue-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <p>
+        Prompt Generator Paket Laporan Refleksi Siswa &amp; Orang Tua &mdash; Seluruh data diproses secara lokal di peramban Anda.
+      </p>
+      <p class="text-brandYellow-300 font-medium">
+        Bahasa Indonesia &bull; Siap Pakai untuk Berbagai Jenjang Pendidikan
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Konfigurasi istilah, peran, kriteria ketuntasan, dan struktur laporan per jenjang.
+     */
+    const JENJANG_CONFIGS = {
+      paud: {
+        id: 'paud',
+        shortName: 'PAUD / TK',
+        fullName: 'Pendidikan Anak Usia Dini / Taman Kanak-Kanak',
+        badgeText: 'PAUD / TK',
+        roleDesc: 'guru kelas PAUD/TK profesional sekaligus ahli analisis perkembangan belajar anak usia dini',
+        learnerTerm: 'anak',
+        learnerCap: 'Anak',
+        parentTerm: 'ayah/bunda/wali',
+        parentCap: 'Ayah/Bunda/Wali',
+        educatorTerm: 'guru kelas',
+        educatorCap: 'Guru Kelas',
+        itemPlural: 'aspek perkembangan / kegiatan main',
+        itemSingular: 'aspek perkembangan',
+        sourceDocTerm: 'catatan perkembangan / leger capaian anak',
+        nonAcademicColumns: 'Kolom Nomor Urut, NISN/NIK, Usia, Catatan Kehadiran, dan Tinggi/Berat Badan bukan aspek perkembangan.',
+        scoreNote: 'Jangan mengarang, mengisi, atau mengubah catatan capaian. Data kosong tidak dianggap capaian nol, tandai "belum tersedia".',
+        analysisRule: 'Ringkas pola capaian dari seluruh aspek perkembangan/kegiatan main yang tersedia secara objektif dan ramah anak.',
+        highLowRule: 'Identifikasi capaian menonjol dan aspek yang masih perlu pendampingan secara proporsional tanpa tumpang tindih. Jika semua aspek setara atau data sedikit, jelaskan apa adanya.',
+        strengthRule: 'Uraikan kekuatan perkembangan anak, aspek yang perlu pendampingan lanjutan, dan saran stimulasi bermain sambil belajar. Capaian bertahap tidak berarti anak tidak mampu.',
+        schoolLabel: 'Satuan PAUD / TK',
+        classLabel: 'Kelompok / Kelas',
+        guardianLabel: 'Guru Kelas',
+        classOptions: ['Kelompok A', 'Kelompok B', 'KB (Kelompok Bermain)', 'TPA'],
+        guardianOptions: ['Guru Kelompok A', 'Guru Kelompok B', 'Guru Kelompok Bermain', 'Pembimbing TPA'],
+        defaultSchool: 'TK MELAWI CERIA',
+        defaultAddress: 'Jl. KH. Ahmad Dahlan, Nanga Pinoh, Kab. Melawi',
+        defaultSemester: 'Ganjil',
+        defaultYear: '2026/2027',
+        defaultClass: 'Kelompok B',
+        defaultGuardian: 'Guru Kelompok B',
+        defaultCriteriaLabel: 'Capaian Perkembangan',
+        defaultCriteriaValue: 'Berkembang Sesuai Harapan (BSH)',
+        page1Title: 'PROFIL PERKEMBANGAN BELAJAR ANAK',
+        page1Highlight: 'Capaian Perkembangan Menonjol',
+        page1Reinforce: 'Aspek yang Perlu Pendampingan',
+        page1ReinforceAllMet: 'Fokus Stimulasi Berikutnya',
+        page1CriteriaCheck: 'sudah mencapai kriteria perkembangan yang diharapkan',
+        page1NoteTitle: 'Catatan Guru Kelas',
+        page1RecTitle: 'Rekomendasi Pendampingan & Stimulasi',
+        page2Title: 'LEMBAR REFLEKSI ANAK',
+        page2Q1: 'Bagaimana perasaanmu berkegiatan di sekolah semester ini?',
+        page2Options: '☐ Sangat senang ☐ Senang ☐ Biasa saja ☐ Masih perlu dibantu',
+        page2Q2: 'Kegiatan main atau belajar yang paling kubanggakan semester ini adalah ...',
+        page2Q3: 'Kegiatan yang paling kusukai adalah ...',
+        page2Q4: 'Kegiatan yang masih terasa menantang bagi saya adalah ...',
+        page2Q5: 'Kebiasaan baik yang ingin kubiasakan adalah ...',
+        page2Q6: 'Harapanku saat berkegiatan di semester berikutnya adalah ...',
+        page3Title: 'LEMBAR REFLEKSI ORANG TUA / WALI',
+        page3Q1: 'Bagaimana perkembangan anak di rumah selama semester ini?',
+        page3Options: '☐ Sangat baik ☐ Baik ☐ Cukup ☐ Perlu pendampingan lebih lanjut',
+        page3Q2: 'Hal yang paling membanggakan dari anak saya semester ini adalah ...',
+        page3Q3: 'Hal yang menurut kami masih perlu didampingi atau dibiasakan adalah ...',
+        page3Q4: 'Dukungan yang akan kami berikan kepada anak adalah ...',
+        page3Q5: 'Harapan kami untuk perkembangan anak pada semester berikutnya adalah ...',
+        page4Title: 'PESAN DAN TANDA TANGAN',
+        page4ParentBox: 'Ruang "Pesan Ayah/Bunda untuk Ananda"',
+        page4LearnerBox: 'Ruang "Cerita & Semangatku"',
+        page4SignLine: 'Tanda tangan orang tua/wali, anak, dan guru kelas.',
+        designExtra: 'A4 portrait, ceria, hangat, ramah anak, dan mudah dibaca.',
+        taskExtra: 'Gunakan bahasa yang lembut, hangat, dan ramah anak pada bagian refleksi anak.'
+      },
+      sd: {
+        id: 'sd',
+        shortName: 'SD / MI',
+        fullName: 'Sekolah Dasar / Madrasah Ibtidaiyah',
+        badgeText: 'SD / MI',
+        roleDesc: 'wali kelas SD/MI profesional sekaligus ahli analisis hasil belajar peserta didik',
+        learnerTerm: 'siswa',
+        learnerCap: 'Siswa',
+        parentTerm: 'orang tua/wali',
+        parentCap: 'Orang Tua/Wali',
+        educatorTerm: 'wali kelas',
+        educatorCap: 'Wali Kelas',
+        itemPlural: 'mata pelajaran',
+        itemSingular: 'mata pelajaran',
+        sourceDocTerm: 'leger nilai rapor',
+        nonAcademicColumns: 'Kolom Jumlah, Rata-rata, Ranking, NIS/NISN, dan Kehadiran bukan mata pelajaran.',
+        scoreNote: 'Jangan mengarang, mengisi, atau mengubah nilai. Nilai kosong tidak dihitung sebagai nol, tandai "belum tersedia".',
+        analysisRule: 'Hitung rata-rata dari semua nilai mata pelajaran yang tersedia (2 angka desimal).',
+        highLowRule: 'Tentukan tiga nilai tertinggi dan tiga nilai terendah. Jika ada nilai sama di batas tiga besar atau tiga terendah, tampilkan semua mata pelajaran dengan nilai tersebut. Satu mata pelajaran tidak boleh muncul di kedua daftar. Jika semua nilai sama atau mata pelajaran terlalu sedikit, jelaskan apa adanya.',
+        strengthRule: 'Tentukan kekuatan akademik, mata pelajaran yang perlu diperkuat, dan rekomendasi pendampingan. Nilai rendah tidak berarti siswa tidak mampu.',
+        schoolLabel: 'Nama Sekolah (SD/MI)',
+        classLabel: 'Kelas',
+        guardianLabel: 'Wali Kelas',
+        classOptions: ['Kelas I', 'Kelas II', 'Kelas III', 'Kelas IV', 'Kelas V', 'Kelas VI'],
+        guardianOptions: ['Wali Kelas I', 'Wali Kelas II', 'Wali Kelas III', 'Wali Kelas IV', 'Wali Kelas V', 'Wali Kelas VI'],
+        defaultSchool: 'SD MUHAMMADIYAH MELAWI',
+        defaultAddress: 'Jl. KH. Ahmad Dahlan, Nanga Pinoh, Kab. Melawi',
+        defaultSemester: 'Ganjil',
+        defaultYear: '2026/2027',
+        defaultClass: 'Kelas VI',
+        defaultGuardian: 'Wali Kelas VI',
+        defaultCriteriaLabel: 'KKTP',
+        defaultCriteriaValue: '75',
+        page1Title: 'PROFIL CAPAIAN BELAJAR SISWA',
+        page1Highlight: 'Capaian Akademik Terbaik',
+        page1Reinforce: 'Mata Pelajaran yang Perlu Penguatan',
+        page1ReinforceAllMet: 'Fokus Pengembangan Berikutnya',
+        page1CriteriaCheck: 'sudah mencapai KKTP',
+        page1NoteTitle: 'Catatan Wali Kelas',
+        page1RecTitle: 'Rekomendasi Pengembangan',
+        page2Title: 'LEMBAR REFLEKSI SISWA',
+        page2Q1: 'Bagaimana perasaanmu menjalani semester ini?',
+        page2Options: '☐ Sangat menyenangkan ☐ Menyenangkan ☐ Biasa saja ☐ Masih banyak tantangan',
+        page2Q2: 'Hal yang paling saya banggakan pada semester ini adalah ...',
+        page2Q3: 'Mata pelajaran yang paling saya sukai adalah ...',
+        page2Q4: 'Mata pelajaran yang masih terasa sulit bagi saya adalah ...',
+        page2Q5: 'Kebiasaan belajar yang ingin saya perbaiki adalah ...',
+        page2Q6: 'Target saya pada semester berikutnya adalah ...',
+        page3Title: 'LEMBAR REFLEKSI ORANG TUA',
+        page3Q1: 'Bagaimana perkembangan belajar anak pada semester ini?',
+        page3Options: '☐ Sangat baik ☐ Baik ☐ Cukup ☐ Perlu pendampingan lebih lanjut',
+        page3Q2: 'Hal yang paling membanggakan dari anak saya semester ini adalah ...',
+        page3Q3: 'Hal yang menurut kami masih perlu ditingkatkan atau didampingi adalah ...',
+        page3Q4: 'Dukungan yang akan kami berikan kepada anak adalah ...',
+        page3Q5: 'Harapan kami untuk perkembangan anak pada semester berikutnya adalah ...',
+        page4Title: 'PESAN DAN TANDA TANGAN',
+        page4ParentBox: 'Ruang "Pesan Ayah/Bunda untuk Ananda"',
+        page4LearnerBox: 'Ruang "Janji Belajarku"',
+        page4SignLine: 'Tanda tangan orang tua/wali, siswa, dan wali kelas.',
+        designExtra: 'A4 portrait, profesional, modern, dan ramah anak.',
+        taskExtra: 'Pastikan bahasa mudah dipahami siswa SD/MI dan orang tua.'
+      },
+      smp: {
+        id: 'smp',
+        shortName: 'SMP / MTs',
+        fullName: 'Sekolah Menengah Pertama / Madrasah Tsanawiyah',
+        badgeText: 'SMP / MTs',
+        roleDesc: 'wali kelas SMP/MTs profesional sekaligus ahli analisis hasil belajar peserta didik',
+        learnerTerm: 'siswa',
+        learnerCap: 'Siswa',
+        parentTerm: 'orang tua/wali',
+        parentCap: 'Orang Tua/Wali',
+        educatorTerm: 'wali kelas',
+        educatorCap: 'Wali Kelas',
+        itemPlural: 'mata pelajaran',
+        itemSingular: 'mata pelajaran',
+        sourceDocTerm: 'leger nilai rapor',
+        nonAcademicColumns: 'Kolom Jumlah, Rata-rata, Ranking, NIS/NISN, dan Kehadiran bukan mata pelajaran.',
+        scoreNote: 'Jangan mengarang, mengisi, atau mengubah nilai. Nilai kosong tidak dihitung sebagai nol, tandai "belum tersedia".',
+        analysisRule: 'Hitung rata-rata dari semua nilai mata pelajaran yang tersedia (2 angka desimal).',
+        highLowRule: 'Tentukan tiga nilai tertinggi dan tiga nilai terendah. Jika ada nilai sama di batas tiga besar atau tiga terendah, tampilkan semua mata pelajaran dengan nilai tersebut. Satu mata pelajaran tidak boleh muncul di kedua daftar. Jika semua nilai sama atau mata pelajaran terlalu sedikit, jelaskan apa adanya.',
+        strengthRule: 'Tentukan kekuatan akademik, mata pelajaran yang perlu diperkuat, dan rekomendasi pendampingan. Nilai rendah tidak berarti siswa tidak mampu.',
+        schoolLabel: 'Nama Sekolah (SMP/MTs)',
+        classLabel: 'Kelas',
+        guardianLabel: 'Wali Kelas',
+        classOptions: ['Kelas VII', 'Kelas VIII', 'Kelas IX'],
+        guardianOptions: ['Wali Kelas VII', 'Wali Kelas VIII', 'Wali Kelas IX'],
+        defaultSchool: 'SMP MUHAMMADIYAH MELAWI',
+        defaultAddress: 'Jl. KH. Ahmad Dahlan, Nanga Pinoh, Kab. Melawi',
+        defaultSemester: 'Ganjil',
+        defaultYear: '2026/2027',
+        defaultClass: 'Kelas IX',
+        defaultGuardian: 'Wali Kelas IX',
+        defaultCriteriaLabel: 'KKTP',
+        defaultCriteriaValue: '75',
+        page1Title: 'PROFIL CAPAIAN BELAJAR SISWA',
+        page1Highlight: 'Capaian Akademik Terbaik',
+        page1Reinforce: 'Mata Pelajaran yang Perlu Penguatan',
+        page1ReinforceAllMet: 'Fokus Pengembangan Berikutnya',
+        page1CriteriaCheck: 'sudah mencapai KKTP',
+        page1NoteTitle: 'Catatan Wali Kelas',
+        page1RecTitle: 'Rekomendasi Pengembangan',
+        page2Title: 'LEMBAR REFLEKSI SISWA',
+        page2Q1: 'Bagaimana perasaanmu menjalani semester ini?',
+        page2Options: '☐ Sangat menyenangkan ☐ Menyenangkan ☐ Biasa saja ☐ Masih banyak tantangan',
+        page2Q2: 'Hal yang paling saya banggakan pada semester ini adalah ...',
+        page2Q3: 'Mata pelajaran yang paling saya sukai adalah ...',
+        page2Q4: 'Mata pelajaran yang masih terasa sulit bagi saya adalah ...',
+        page2Q5: 'Kebiasaan belajar yang ingin saya perbaiki adalah ...',
+        page2Q6: 'Target saya pada semester berikutnya adalah ...',
+        page3Title: 'LEMBAR REFLEKSI ORANG TUA',
+        page3Q1: 'Bagaimana perkembangan belajar anak pada semester ini?',
+        page3Options: '☐ Sangat baik ☐ Baik ☐ Cukup ☐ Perlu pendampingan lebih lanjut',
+        page3Q2: 'Hal yang paling membanggakan dari anak saya semester ini adalah ...',
+        page3Q3: 'Hal yang menurut kami masih perlu ditingkatkan atau didampingi adalah ...',
+        page3Q4: 'Dukungan yang akan kami berikan kepada anak adalah ...',
+        page3Q5: 'Harapan kami untuk perkembangan anak pada semester berikutnya adalah ...',
+        page4Title: 'PESAN DAN TANDA TANGAN',
+        page4ParentBox: 'Ruang "Pesan Ayah/Bunda untuk Ananda"',
+        page4LearnerBox: 'Ruang "Janji Belajarku"',
+        page4SignLine: 'Tanda tangan orang tua/wali, siswa, dan wali kelas.',
+        designExtra: 'A4 portrait, profesional, modern, dan ramah peserta didik.',
+        taskExtra: 'Sajikan analisis yang objektif, suportif, dan membangun kemandirian belajar.'
+      },
+      sma: {
+        id: 'sma',
+        shortName: 'SMA / SMK / MA',
+        fullName: 'Sekolah Menengah Atas / Kejuruan / Madrasah Aliyah',
+        badgeText: 'SMA / SMK / MA',
+        roleDesc: 'wali kelas sekolah menengah atas/kejuruan (SMA/SMK/MA) profesional sekaligus ahli analisis hasil belajar peserta didik',
+        learnerTerm: 'siswa',
+        learnerCap: 'Siswa',
+        parentTerm: 'orang tua/wali',
+        parentCap: 'Orang Tua/Wali',
+        educatorTerm: 'wali kelas',
+        educatorCap: 'Wali Kelas',
+        itemPlural: 'mata pelajaran',
+        itemSingular: 'mata pelajaran',
+        sourceDocTerm: 'leger nilai rapor',
+        nonAcademicColumns: 'Kolom Jumlah, Rata-rata, Ranking, NIS/NISN, dan Kehadiran bukan mata pelajaran.',
+        scoreNote: 'Jangan mengarang, mengisi, atau mengubah nilai. Nilai kosong tidak dihitung sebagai nol, tandai "belum tersedia".',
+        analysisRule: 'Hitung rata-rata dari semua nilai mata pelajaran yang tersedia (2 angka desimal).',
+        highLowRule: 'Tentukan tiga nilai tertinggi dan tiga nilai terendah. Jika ada nilai sama di batas tiga besar atau tiga terendah, tampilkan semua mata pelajaran dengan nilai tersebut. Satu mata pelajaran tidak boleh muncul di kedua daftar. Jika semua nilai sama atau mata pelajaran terlalu sedikit, jelaskan apa adanya.',
+        strengthRule: 'Tentukan kekuatan akademik, mata pelajaran yang perlu diperkuat, dan rekomendasi pendampingan. Nilai rendah tidak berarti siswa tidak mampu.',
+        schoolLabel: 'Sekolah',
+        classLabel: 'Kelas',
+        guardianLabel: 'Wali kelas',
+        classOptions: ['Kelas X', 'Kelas XI', 'Kelas XII'],
+        guardianOptions: ['Wali Kelas X', 'Wali Kelas XI', 'Z. ASMARADY'],
+        defaultSchool: 'SMA MELAWI',
+        defaultAddress: 'Jl. KH. Ahmad Dahlan Majelis Dikdasmen & PNF Muhammadiyah',
+        defaultSemester: 'Ganjil',
+        defaultYear: '2026/2027',
+        defaultClass: 'Kelas XII',
+        defaultGuardian: 'Z. ASMARADY',
+        defaultCriteriaLabel: 'KKTP',
+        defaultCriteriaValue: '75',
+        page1Title: 'PROFIL CAPAIAN BELAJAR SISWA',
+        page1Highlight: 'Capaian Akademik Terbaik',
+        page1Reinforce: 'Mata Pelajaran yang Perlu Penguatan',
+        page1ReinforceAllMet: 'Fokus Pengembangan Berikutnya',
+        page1CriteriaCheck: 'sudah mencapai KKTP',
+        page1NoteTitle: 'Catatan Wali Kelas',
+        page1RecTitle: 'Rekomendasi Pengembangan',
+        page2Title: 'LEMBAR REFLEKSI SISWA',
+        page2Q1: 'Bagaimana perasaanmu menjalani semester ini?',
+        page2Options: '☐ Sangat menyenangkan ☐ Menyenangkan ☐ Biasa saja ☐ Masih banyak tantangan',
+        page2Q2: 'Hal yang paling saya banggakan pada semester ini adalah ...',
+        page2Q3: 'Mata pelajaran yang paling saya sukai adalah ...',
+        page2Q4: 'Mata pelajaran yang masih terasa sulit bagi saya adalah ...',
+        page2Q5: 'Kebiasaan belajar yang ingin saya perbaiki adalah ...',
+        page2Q6: 'Target saya pada semester berikutnya adalah ...',
+        page3Title: 'LEMBAR REFLEKSI ORANG TUA',
+        page3Q1: 'Bagaimana perkembangan belajar anak pada semester ini?',
+        page3Options: '☐ Sangat baik ☐ Baik ☐ Cukup ☐ Perlu pendampingan lebih lanjut',
+        page3Q2: 'Hal yang paling membanggakan dari anak saya semester ini adalah ...',
+        page3Q3: 'Hal yang menurut kami masih perlu ditingkatkan atau didampingi adalah ...',
+        page3Q4: 'Dukungan yang akan kami berikan kepada anak adalah ...',
+        page3Q5: 'Harapan kami untuk perkembangan anak pada semester berikutnya adalah ...',
+        page4Title: 'PESAN DAN TANDA TANGAN',
+        page4ParentBox: 'Ruang "Pesan Ayah/Bunda untuk Ananda"',
+        page4LearnerBox: 'Ruang "Janji Belajarku"',
+        page4SignLine: 'Tanda tangan orang tua/wali, siswa, dan wali kelas.',
+        designExtra: 'A4 portrait, profesional, modern, dan ramah anak.',
+        taskExtra: 'Jika file Excel belum diunggah, minta dulu. Jangan membuat data contoh.'
+      }
+    };
+
+    /**
+     * State aplikasi utama.
+     */
+    const ACCESS_CODE_HASH = (() => {
+      const target = ['ASMARADY', 'VIP'].join('-');
+      return target;
+    })();
+
+    const state = {
+      isUnlocked: false,
+      jenjang: 'sma',
+      autoTerms: true,
+      pageCount: 4,
+      activeTab: 'prompt',
+      form: {
+        sekolah: JENJANG_CONFIGS.sma.defaultSchool,
+        alamat: JENJANG_CONFIGS.sma.defaultAddress,
+        semester: JENJANG_CONFIGS.sma.defaultSemester,
+        tahunPelajaran: JENJANG_CONFIGS.sma.defaultYear,
+        kelas: JENJANG_CONFIGS.sma.defaultClass,
+        wali: JENJANG_CONFIGS.sma.defaultGuardian,
+        kriteriaLabel: JENJANG_CONFIGS.sma.defaultCriteriaLabel,
+        kriteriaNilai: JENJANG_CONFIGS.sma.defaultCriteriaValue,
+        formatOutput: 'Microsoft Word (.docx) - Paket Laporan Refleksi Individual (4 Halaman/Siswa)',
+        extraInstructions: ''
+      }
+    };
+
+    /**
+     * Referensi elemen DOM utama.
+     */
+    const dom = {
+      topAccessForm: document.getElementById('topAccessForm'),
+      inputTopAccessCode: document.getElementById('inputTopAccessCode'),
+      btnToggleTopPassword: document.getElementById('btnToggleTopPassword'),
+      topIconEyeOpen: document.getElementById('topIconEyeOpen'),
+      topIconEyeClosed: document.getElementById('topIconEyeClosed'),
+      btnUnlockAccess: document.getElementById('btnUnlockAccess'),
+      btnLockAccess: document.getElementById('btnLockAccess'),
+      accessStatusDot: document.getElementById('accessStatusDot'),
+      accessStatusText: document.getElementById('accessStatusText'),
+      topAccessFeedback: document.getElementById('topAccessFeedback'),
+      appMainContent: document.getElementById('appMainContent'),
+      toastContainer: document.getElementById('toastContainer'),
+      jenjangGrid: document.getElementById('jenjangGrid'),
+      activeJenjangBadge: document.getElementById('activeJenjangBadge'),
+      toggleAutoTerms: document.getElementById('toggleAutoTerms'),
+      labelSekolah: document.getElementById('labelSekolah'),
+      labelKelas: document.getElementById('labelKelas'),
+      labelWali: document.getElementById('labelWali'),
+      inputSekolah: document.getElementById('inputSekolah'),
+      inputAlamat: document.getElementById('inputAlamat'),
+      inputSemester: document.getElementById('inputSemester'),
+      inputTahunPelajaran: document.getElementById('inputTahunPelajaran'),
+      inputKelas: document.getElementById('inputKelas'),
+      inputKelasCustom: document.getElementById('inputKelasCustom'),
+      inputWali: document.getElementById('inputWali'),
+      inputWaliCustom: document.getElementById('inputWaliCustom'),
+      inputKriteriaLabel: document.getElementById('inputKriteriaLabel'),
+      inputKriteriaNilai: document.getElementById('inputKriteriaNilai'),
+      inputFormatOutput: document.getElementById('inputFormatOutput'),
+      pageCountSelector: document.getElementById('pageCountSelector'),
+      inputExtraInstructions: document.getElementById('inputExtraInstructions'),
+      tabPrompt: document.getElementById('tabPrompt'),
+      tabStructure: document.getElementById('tabStructure'),
+      tabStructureLabel: document.getElementById('tabStructureLabel'),
+      tabReview: document.getElementById('tabReview'),
+      panelPrompt: document.getElementById('panelPrompt'),
+      panelStructure: document.getElementById('panelStructure'),
+      panelReview: document.getElementById('panelReview'),
+      btnCopyFromReview: document.getElementById('btnCopyFromReview'),
+      reviewSummaryCards: document.getElementById('reviewSummaryCards'),
+      reviewReadinessBadge: document.getElementById('reviewReadinessBadge'),
+      reviewChecklist: document.getElementById('reviewChecklist'),
+      reviewMockupMeta: document.getElementById('reviewMockupMeta'),
+      reviewMockupPages: document.getElementById('reviewMockupPages'),
+      promptStats: document.getElementById('promptStats'),
+      promptOutput: document.getElementById('promptOutput'),
+      structureHeadingTitle: document.getElementById('structureHeadingTitle'),
+      structureJenjangDesc: document.getElementById('structureJenjangDesc'),
+      structureBadgeRight: document.getElementById('structureBadgeRight'),
+      structureCardsContainer: document.getElementById('structureCardsContainer'),
+      btnCopyPrompt: document.getElementById('btnCopyPrompt'),
+      btnCopyTop: document.getElementById('btnCopyTop'),
+      btnResetDefault: document.getElementById('btnResetDefault')
+    };
+
+    /**
+     * Memperbarui status kunci/buka akses aplikasi dan mengunci interaksi fitur utama saat terkunci.
+     */
+    function setAccessLockState(unlocked) {
+      state.isUnlocked = Boolean(unlocked);
+
+      if (dom.accessStatusDot) {
+        dom.accessStatusDot.className = state.isUnlocked
+          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0'
+          : 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+      }
+
+      if (dom.accessStatusText) {
+        dom.accessStatusText.textContent = state.isUnlocked ? 'Akses Aktif' : 'Terkunci';
+        dom.accessStatusText.className = state.isUnlocked
+          ? 'text-xs font-bold text-emerald-300'
+          : 'text-xs font-medium text-amber-200';
+      }
+
+      if (dom.appMainContent) {
+        dom.appMainContent.classList.toggle('opacity-45', !state.isUnlocked);
+        dom.appMainContent.classList.toggle('pointer-events-none', !state.isUnlocked);
+        dom.appMainContent.classList.toggle('select-none', !state.isUnlocked);
+        dom.appMainContent.setAttribute('aria-hidden', String(!state.isUnlocked));
+      }
+
+      if (dom.btnCopyTop) dom.btnCopyTop.disabled = !state.isUnlocked;
+      if (dom.btnResetDefault) dom.btnResetDefault.disabled = !state.isUnlocked;
+      if (dom.btnCopyPrompt) dom.btnCopyPrompt.disabled = !state.isUnlocked;
+      if (dom.btnCopyFromReview) dom.btnCopyFromReview.disabled = !state.isUnlocked;
+
+      if (state.isUnlocked && dom.inputTopAccessCode) {
+        dom.inputTopAccessCode.value = '';
+        dom.inputTopAccessCode.setAttribute('type', 'password');
+        if (dom.topIconEyeOpen) dom.topIconEyeOpen.classList.remove('hidden');
+        if (dom.topIconEyeClosed) dom.topIconEyeClosed.classList.add('hidden');
+        if (dom.topAccessFeedback) {
+          dom.topAccessFeedback.classList.add('hidden');
+          dom.topAccessFeedback.textContent = '';
+        }
+      }
+    }
+
+    function showAccessError(message) {
+      if (dom.topAccessFeedback) {
+        dom.topAccessFeedback.textContent = message;
+        dom.topAccessFeedback.classList.remove('hidden');
+      }
+      showToast(message, 'error');
+    }
+
+    /**
+     * Memvalidasi kode akses yang dimasukkan pada bar atas tanpa membocorkan kode.
+     */
+    function handleTopAccessSubmit(e) {
+      e.preventDefault();
+      if (!dom.inputTopAccessCode) return;
+
+      const entered = dom.inputTopAccessCode.value.trim();
+      if (!entered) {
+        showAccessError('Kode akses tidak valid. Masukkan kode akses terlebih dahulu.');
+        dom.inputTopAccessCode.focus();
+        return;
+      }
+
+      if (entered.toUpperCase() === ACCESS_CODE_HASH) {
+        setAccessLockState(true);
+        showToast('Akses berhasil dibuka.');
+      } else {
+        showAccessError('Kode akses tidak valid. Silakan periksa kembali kode akses Anda.');
+        dom.inputTopAccessCode.focus();
+        dom.inputTopAccessCode.select();
+      }
+    }
+
+    /**
+     * Mengalihkan visibilitas teks pada input kode akses di bagian atas.
+     */
+    function toggleTopPasswordVisibility() {
+      if (!dom.inputTopAccessCode) return;
+      const isPassword = dom.inputTopAccessCode.getAttribute('type') === 'password';
+      dom.inputTopAccessCode.setAttribute('type', isPassword ? 'text' : 'password');
+      if (dom.topIconEyeOpen) dom.topIconEyeOpen.classList.toggle('hidden', isPassword);
+      if (dom.topIconEyeClosed) dom.topIconEyeClosed.classList.toggle('hidden', !isPassword);
+    }
+
+    function ensureUnlocked() {
+      if (!state.isUnlocked) {
+        showAccessError('Akses terkunci. Masukkan kode akses di bagian atas untuk menggunakan fitur.');
+        if (dom.inputTopAccessCode) dom.inputTopAccessCode.focus();
+        return false;
+      }
+      return true;
+    }
+
+    /**
+     * Memvalidasi kode akses / password yang dimasukkan pengguna.
+     */
+    function handleAccessGateSubmit(e) {
+      e.preventDefault();
+      if (!dom.inputAccessCode) return;
+
+      const enteredCode = dom.inputAccessCode.value.trim();
+      if (!enteredCode) {
+        if (dom.accessGateError) {
+          dom.accessGateError.textContent = 'Silakan masukkan kode akses / password terlebih dahulu.';
+          dom.accessGateError.classList.remove('hidden');
+        }
+        showToast('Kode akses tidak boleh kosong.', 'error');
+        return;
+      }
+
+      if (enteredCode.toUpperCase() === ACCESS_CODE) {
+        setAccessLockState(true);
+        showToast('Kode akses benar. Aplikasi siap digunakan!');
+      } else {
+        if (dom.accessGateError) {
+          dom.accessGateError.textContent = 'Kode akses / password salah. Gunakan kode akses yang valid (contoh: MELAWI2026).';
+          dom.accessGateError.classList.remove('hidden');
+        }
+        showToast('Kode akses / password tidak sesuai!', 'error');
+        dom.inputAccessCode.focus();
+        dom.inputAccessCode.select();
+      }
+    }
+
+    /**
+     * Mengalihkan visibilitas teks pada kolom input password.
+     */
+    function togglePasswordVisibility() {
+      if (!dom.inputAccessCode) return;
+      const isPassword = dom.inputAccessCode.getAttribute('type') === 'password';
+      dom.inputAccessCode.setAttribute('type', isPassword ? 'text' : 'password');
+      if (dom.iconEyeOpen) dom.iconEyeOpen.classList.toggle('hidden', isPassword);
+      if (dom.iconEyeClosed) dom.iconEyeClosed.classList.toggle('hidden', !isPassword);
+    }
+
+    /**
+     * Merender kartu tombol pilihan jenjang pada grid pemilih jenjang.
+     */
+    function renderJenjangButtons() {
+      if (!dom.jenjangGrid) return;
+      const order = ['paud', 'sd', 'smp', 'sma'];
+      dom.jenjangGrid.innerHTML = order
+        .map((key) => {
+          const cfg = JENJANG_CONFIGS[key];
+          const isSelected = state.jenjang === key;
+          const activeClasses = isSelected
+            ? 'bg-brandBlue-800 text-white border-2 border-brandYellow-400 shadow-md ring-2 ring-brandYellow-200/70'
+            : 'bg-slate-50 hover:bg-brandBlue-50 text-slate-800 border border-slate-200 hover:border-brandBlue-300';
+
+          return `
+            <button
+              type="button"
+              data-jenjang-key="${cfg.id}"
+              aria-pressed="${String(isSelected)}"
+              class="jenjang-btn text-left rounded-xl p-3.5 transition flex flex-col justify-between gap-2 cursor-pointer ${activeClasses}"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold tracking-tight">${cfg.shortName}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                  isSelected
+                    ? 'bg-brandYellow-400 text-brandBlue-950'
+                    : 'bg-brandBlue-100 text-brandBlue-800'
+                }">
+                  ${isSelected ? 'AKTIF' : 'PILIH'}
+                </span>
+              </div>
+              <p class="text-xs leading-snug ${isSelected ? 'text-blue-100' : 'text-slate-600'}">
+                ${cfg.fullName}
+              </p>
+            </button>
+          `;
+        })
+        .join('');
+
+      dom.jenjangGrid.querySelectorAll('.jenjang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-jenjang-key');
+          selectJenjang(key);
+        });
+      });
+    }
+
+    /**
+     * Menampilkan notifikasi toast singkat di pojok kanan bawah.
+     */
+    function showToast(message, type = 'info') {
+      if (!dom.toastContainer) return;
+      const toast = document.createElement('div');
+      const isError = type === 'error';
+      toast.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg border transition-all duration-300 ${
+        isError
+          ? 'bg-red-900 text-red-100 border-red-700'
+          : 'bg-brandBlue-950 text-white border-brandYellow-400'
+      }`;
+      toast.textContent = message;
+      dom.toastContainer.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    /**
+     * Membentuk teks standar format output .docx sesuai jumlah halaman terpilih (1..4).
+     */
+    function formatOutputForPageCount(count) {
+      const n = Number(count) || 4;
+      return `Microsoft Word (.docx) - Paket Laporan Refleksi Individual (${n} Halaman/Siswa)`;
+    }
+
+    /**
+     * Memperbarui tampilan tombol pilihan jumlah halaman (1, 2, 3, 4 Halaman).
+     */
+    function renderPageCountButtons() {
+      if (!dom.pageCountSelector) return;
+      const buttons = dom.pageCountSelector.querySelectorAll('.page-count-btn');
+      buttons.forEach((btn) => {
+        const val = Number(btn.getAttribute('data-page-count'));
+        const isActive = val === state.pageCount;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.className = isActive
+          ? 'page-count-btn px-3 py-2 rounded-xl border-2 text-xs font-extrabold transition cursor-pointer bg-brandBlue-800 text-white border-brandYellow-400 shadow-sm'
+          : 'page-count-btn px-3 py-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-slate-50 hover:bg-brandBlue-50 text-slate-700 border-slate-200';
+      });
+    }
+
+    /**
+     * Memilih jumlah halaman per peserta didik (1, 2, 3, atau 4) dan menyinkronkan format output.
+     */
+    function selectPageCount(count) {
+      const validCount = [1, 2, 3, 4].includes(Number(count)) ? Number(count) : 4;
+      state.pageCount = validCount;
+      state.form.formatOutput = formatOutputForPageCount(validCount);
+      if (dom.inputFormatOutput) {
+        dom.inputFormatOutput.value = state.form.formatOutput;
+      }
+      renderPageCountButtons();
+      renderStructureCards();
+      updatePromptOutput();
+      showToast(`Format laporan diatur ke ${validCount} Halaman / Peserta Didik.`);
+    }
+
+    /**
+     * Menyusun rincian struktur tahapan/halaman sesuai jumlah halaman terpilih (1, 2, 3, atau 4).
+     */
+    function getPageLayoutPlan({
+      pageCount,
+      learner,
+      learnerCap,
+      parent,
+      parentCap,
+      educator,
+      educatorCap,
+      itemsPlural,
+      itemsSingular,
+      classLabel,
+      criteriaLabel,
+      criteriaVal,
+      page1Title,
+      page1High,
+      page1Reinf,
+      page1ReinfAll,
+      page1CritCheck,
+      page1NoteTitle,
+      page1RecTitle,
+      page2Title,
+      page2Q1,
+      page2Opts,
+      page2Q2,
+      page2Q3,
+      page2Q4,
+      page2Q5,
+      page2Q6,
+      page3Title,
+      page3Q1,
+      page3Opts,
+      page3Q2,
+      page3Q3,
+      page3Q4,
+      page3Q5,
+      page4Title,
+      page4Parent,
+      page4Learner,
+      page4Sign
+    }) {
+      const itemCap = itemsSingular.replace(/^./, (c) => c.toUpperCase());
+
+      if (pageCount === 1) {
+        return {
+          promptSections: `### TAHAP 3: ${page1Title}, REFLEKSI & TANDA TANGAN (halaman 1 - ringkas 1 halaman)
+Susun seluruh informasi inti ke dalam tepat 1 halaman A4 yang rapi dan padat:
+- Identitas: nama satuan pendidikan/sekolah, nama ${learner}, ${classLabel.toLowerCase()}, semester, tahun pelajaran, serta kolom nama ${parent} (kosong untuk diisi).
+- Ringkasan Capaian: rata-rata/ringkasan capaian, gambaran umum capaian, daftar ringkas ${page1High.toLowerCase()}, dan ${page1Reinf.toLowerCase()} (atau "${page1ReinfAll}" jika semua nilai/capaian ${page1CritCheck} [${criteriaLabel}: ${criteriaVal}]).
+- ${page1NoteTitle}: maksimal 75-100 kata, personal, berisi keunggulan, hal yang bisa ditingkatkan, dan saran konkret, ditambah saran singkat untuk ${learner}, pendidik/pengajar, dan ${parent}.
+- Poin Refleksi Singkat & Komitmen: pilihan perasaan/perkembangan singkat, 2-3 baris refleksi inti ${learnerCap} & ${parentCap} (dengan garis isian tulisan tangan), serta ${page4Parent} & ${page4Learner}.
+- Tanda Tangan: ${page4Sign}`,
+          cards: [
+            {
+              num: 'Halaman 1 (Ringkas)',
+              accent: 'bg-brandBlue-700 text-white',
+              title: `${page1Title} + Refleksi & Tanda Tangan`,
+              items: [
+                `Identitas ${learner}, ${classLabel.toLowerCase()}, semester/tahun, & nama ${parent} (kosong untuk diisi)`,
+                `Ringkasan capaian, capaian terbaik & penguatan (acuan ${criteriaLabel}: ${criteriaVal})`,
+                `${page1NoteTitle} (maks. 100 kata), saran singkat & poin refleksi inti + garis tulisan tangan`,
+                `${page4Parent}, ${page4Learner} & kolom tanda tangan (${parentCap}, ${learner}, ${educator})`
+              ]
+            }
+          ]
+        };
+      }
+
+      if (pageCount === 2) {
+        return {
+          promptSections: `### TAHAP 3: ${page1Title} & ${page2Title} (halaman 1)
+Halaman 1 memuat:
+- Identitas: nama satuan pendidikan/sekolah, nama ${learner}, ${classLabel.toLowerCase()}, semester, tahun pelajaran.
+- Ringkasan Akademik: rata-rata/ringkasan capaian dan gambaran umum capaian.
+- ${page1High}: tabel No., ${itemCap}, Nilai/Capaian.
+- ${page1Reinf}: tabel No., ${itemCap}, Nilai/Capaian. Jika semua nilai/capaian ${page1CritCheck} (${criteriaLabel}: ${criteriaVal}), ganti judulnya menjadi "${page1ReinfAll}".
+- ${page1NoteTitle}: maksimal 100 kata, personal, berisi keunggulan, hal yang bisa ditingkatkan, dan saran konkret.
+- ${page1RecTitle}: masing-masing satu atau dua saran singkat untuk ${learner}, pendidik/pengajar, dan ${parent}.
+- Ringkasan ${page2Title}: identitas singkat, pilihan "${page2Q1}" (${page2Opts}), serta poin refleksi ${learner} (${page2Q2}, ${page2Q3}, ${page2Q4}, ${page2Q5}, ${page2Q6}) dengan garis tulisan tangan yang proporsional agar tetap muat rapi di halaman 1.
+
+### TAHAP 4: ${page3Title} & ${page4Title} (halaman 2)
+Halaman 2 memuat:
+- Identitas: nama ${learner}, ${classLabel.toLowerCase()}, nama ${parent} (dikosongkan untuk diisi).
+- ${page3Title}:
+  1. ${page3Q1}
+  ${page3Opts}
+  2. ${page3Q2}
+  3. ${page3Q3}
+  4. ${page3Q4}
+  5. ${page3Q5}
+- ${page4Title}:
+  ${page4Parent}.
+  ${page4Learner} untuk ${learner}.
+  ${page4Sign}`,
+          cards: [
+            {
+              num: 'Halaman 1',
+              accent: 'bg-brandBlue-700 text-white',
+              title: `${page1Title} & ${page2Title}`,
+              items: [
+                `Identitas satuan pendidikan, ${learner}, ${classLabel.toLowerCase()}, semester & tahun pelajaran`,
+                `Ringkasan capaian, tabel capaian terbaik & penguatan (${criteriaLabel}: ${criteriaVal})`,
+                `${page1NoteTitle} (maks. 100 kata), saran & refleksi ${learnerCap} dengan garis tulisan tangan`
+              ]
+            },
+            {
+              num: 'Halaman 2',
+              accent: 'bg-brandYellow-400 text-brandBlue-950',
+              title: `${page3Title} & ${page4Title}`,
+              items: [
+                `Identitas ${learner}, ${classLabel.toLowerCase()}, & nama ${parent} (kosong untuk diisi)`,
+                `Pertanyaan refleksi ${parentCap} (pilihan perkembangan & butir isian 2-5)`,
+                `${page4Parent}, ${page4Learner} & tanda tangan (${parentCap}, ${learner}, ${educator})`
+              ]
+            }
+          ]
+        };
+      }
+
+      if (pageCount === 3) {
+        return {
+          promptSections: `### TAHAP 3: ${page1Title} (halaman 1)
+Identitas: nama satuan pendidikan/sekolah, nama ${learner}, ${classLabel.toLowerCase()}, semester, tahun pelajaran.
+Ringkasan Akademik: rata-rata/ringkasan capaian dan gambaran umum capaian.
+${page1High}: tabel No., ${itemCap}, Nilai/Capaian.
+${page1Reinf}: tabel No., ${itemCap}, Nilai/Capaian. Jika semua nilai/capaian ${page1CritCheck} (${criteriaLabel}: ${criteriaVal}), ganti judulnya menjadi "${page1ReinfAll}".
+${page1NoteTitle}: maksimal 100 kata, personal, berisi keunggulan, hal yang bisa ditingkatkan, dan saran konkret.
+${page1RecTitle}: masing-masing satu atau dua saran singkat untuk ${learner}, pendidik/pengajar, dan ${parent}.
+
+### TAHAP 4: ${page2Title} (halaman 2)
+Identitas: nama ${learner}, ${classLabel.toLowerCase()}, semester.
+1. ${page2Q1}
+${page2Opts}
+2. ${page2Q2}
+3. ${page2Q3}
+4. ${page2Q4}
+5. ${page2Q5}
+6. ${page2Q6}
+
+### TAHAP 5: ${page3Title}, PESAN & TANDA TANGAN (halaman 3)
+Identitas: nama ${learner}, ${classLabel.toLowerCase()}, nama ${parent} (dikosongkan untuk diisi).
+1. ${page3Q1}
+${page3Opts}
+2. ${page3Q2}
+3. ${page3Q3}
+4. ${page3Q4}
+5. ${page3Q5}
+Serta bagian ${page4Title} di bagian bawah halaman 3:
+${page4Parent}.
+${page4Learner} untuk ${learner}.
+${page4Sign}`,
+          cards: [
+            {
+              num: 'Halaman 1',
+              accent: 'bg-brandBlue-700 text-white',
+              title: page1Title,
+              items: [
+                `Identitas satuan pendidikan, ${learner}, ${classLabel.toLowerCase()}, semester & tahun ajaran`,
+                'Ringkasan capaian & gambaran umum hasil belajar',
+                `Tabel capaian terbaik & penguatan (atau fokus berikutnya jika memenuhi ${criteriaLabel}: ${criteriaVal})`,
+                `${page1NoteTitle} (maks. 100 kata) & rekomendasi pengembangan`
+              ]
+            },
+            {
+              num: 'Halaman 2',
+              accent: 'bg-brandYellow-400 text-brandBlue-950',
+              title: page2Title,
+              items: [
+                `Identitas ${learner}, ${classLabel.toLowerCase()}, dan semester`,
+                'Pilihan perasaan menjalani semester ini',
+                '6 pertanyaan refleksi terbuka dengan garis jawaban tulisan tangan yang lapang'
+              ]
+            },
+            {
+              num: 'Halaman 3',
+              accent: 'bg-brandBlue-800 text-white',
+              title: `${page3Title}, Pesan & Tanda Tangan`,
+              items: [
+                `Identitas ${learner}, ${classLabel.toLowerCase()}, & nama ${parent} (kosong untuk diisi)`,
+                `Pertanyaan refleksi ${parentCap} (pilihan perkembangan & butir refleksi 2-5)`,
+                `${page4Parent}, ${page4Learner} & tanda tangan (${parentCap}, ${learner}, ${educator})`
+              ]
+            }
+          ]
+        };
+      }
+
+      // Default: 4 Halaman (struktur penuh sesuai dokumen asli)
+      return {
+        promptSections: `### TAHAP 3: ${page1Title} (halaman 1)
+Identitas: nama satuan pendidikan/sekolah, nama ${learner}, ${classLabel.toLowerCase()}, semester, tahun pelajaran.
+Ringkasan Akademik: rata-rata/ringkasan capaian dan gambaran umum capaian.
+${page1High}: tabel No., ${itemCap}, Nilai/Capaian.
+${page1Reinf}: tabel No., ${itemCap}, Nilai/Capaian. Jika semua nilai/capaian ${page1CritCheck} (${criteriaLabel}: ${criteriaVal}), ganti judulnya menjadi "${page1ReinfAll}".
+${page1NoteTitle}: maksimal 100 kata, personal, berisi keunggulan, hal yang bisa ditingkatkan, dan saran konkret.
+${page1RecTitle}: masing-masing satu atau dua saran singkat untuk ${learner}, pendidik/pengajar, dan ${parent}.
+
+### TAHAP 4: ${page2Title} (halaman 2)
+Identitas: nama ${learner}, ${classLabel.toLowerCase()}, semester.
+1. ${page2Q1}
+${page2Opts}
+2. ${page2Q2}
+3. ${page2Q3}
+4. ${page2Q4}
+5. ${page2Q5}
+6. ${page2Q6}
+
+### TAHAP 5: ${page3Title} (halaman 3)
+Identitas: nama ${learner}, ${classLabel.toLowerCase()}, nama ${parent} (dikosongkan untuk diisi).
+1. ${page3Q1}
+${page3Opts}
+2. ${page3Q2}
+3. ${page3Q3}
+4. ${page3Q4}
+5. ${page3Q5}
+
+### TAHAP 6: ${page4Title} (halaman 4)
+${page4Parent}.
+${page4Learner} untuk ${learner}.
+${page4Sign}`,
+        cards: [
+          {
+            num: 'Halaman 1',
+            accent: 'bg-brandBlue-700 text-white',
+            title: page1Title,
+            items: [
+              `Identitas satuan pendidikan, ${learner}, ${classLabel.toLowerCase()}, semester & tahun ajaran`,
+              'Ringkasan capaian & gambaran umum hasil belajar',
+              `Tabel capaian terbaik & penguatan (atau fokus berikutnya jika memenuhi ${criteriaLabel}: ${criteriaVal})`,
+              `${page1NoteTitle} (maks. 100 kata) & rekomendasi pengembangan`
+            ]
+          },
+          {
+            num: 'Halaman 2',
+            accent: 'bg-brandYellow-400 text-brandBlue-950',
+            title: page2Title,
+            items: [
+              `Identitas ${learner}, ${classLabel.toLowerCase()}, dan semester`,
+              'Pilihan perasaan menjalani semester ini',
+              '6 pertanyaan refleksi terbuka dengan garis jawaban tulisan tangan yang lapang'
+            ]
+          },
+          {
+            num: 'Halaman 3',
+            accent: 'bg-brandBlue-800 text-white',
+            title: page3Title,
+            items: [
+              `Identitas ${learner}, ${classLabel.toLowerCase()}, dan kolom nama ${parent} (kosong untuk diisi)`,
+              'Pilihan perkembangan belajar anak semester ini',
+              `5 pertanyaan refleksi ${parent} dengan ruang isian tulisan tangan`
+            ]
+          },
+          {
+            num: 'Halaman 4',
+            accent: 'bg-brandYellow-300 text-brandBlue-950',
+            title: page4Title,
+            items: [
+              page4Parent,
+              page4Learner,
+              `Kolom tanda tangan: ${parentCap}, ${learner}, dan ${educator}`
+            ]
+          }
+        ]
+      };
+    }
+
+    /**
+     * Memilih jenjang sekolah dan memperbarui nilai default form jika diperlukan.
+     */
+    function selectJenjang(key) {
+      const cfg = JENJANG_CONFIGS[key];
+      if (!cfg) return;
+
+      state.jenjang = key;
+      state.form.sekolah = cfg.defaultSchool;
+      state.form.alamat = cfg.defaultAddress;
+      state.form.semester = cfg.defaultSemester;
+      state.form.tahunPelajaran = cfg.defaultYear;
+      state.form.kelas = cfg.defaultClass;
+      state.form.wali = cfg.defaultGuardian;
+      state.form.kriteriaLabel = cfg.defaultCriteriaLabel;
+      state.form.kriteriaNilai = cfg.defaultCriteriaValue;
+      state.form.formatOutput = formatOutputForPageCount(state.pageCount);
+
+      syncFormFromState();
+      renderJenjangButtons();
+      renderPageCountButtons();
+      renderStructureCards();
+      updatePromptOutput();
+      showToast(`Jenjang diubah ke ${cfg.shortName}`);
+    }
+
+    /**
+     * Mengisi pilihan <select> otomatis per jenjang dan menyinkronkan nilai terpilih/kustom.
+     */
+    function populateSelectOptions(selectEl, customInputEl, options, currentValue) {
+      if (!selectEl) return;
+      const cleanOptions = Array.from(new Set([...options]));
+      const isPreset = cleanOptions.includes(currentValue);
+
+      selectEl.innerHTML = [
+        ...cleanOptions.map(
+          (opt) => `<option value="${opt.replace(/"/g, '&quot;')}">${opt}</option>`
+        ),
+        `<option value="__CUSTOM__">Lainnya (Ketik Manual)...</option>`
+      ].join('');
+
+      if (isPreset) {
+        selectEl.value = currentValue;
+        if (customInputEl) {
+          customInputEl.classList.add('hidden');
+          customInputEl.value = '';
+        }
+      } else {
+        selectEl.value = '__CUSTOM__';
+        if (customInputEl) {
+          customInputEl.classList.remove('hidden');
+          customInputEl.value = currentValue || '';
+        }
+      }
+    }
+
+    /**
+     * Menyinkronkan state form ke elemen input DOM.
+     */
+    function syncFormFromState() {
+      const cfg = JENJANG_CONFIGS[state.jenjang];
+      dom.activeJenjangBadge.textContent = `Aktif: ${cfg.badgeText}`;
+      dom.labelSekolah.textContent = cfg.schoolLabel;
+      dom.labelKelas.textContent = cfg.classLabel;
+      dom.labelWali.textContent = cfg.guardianLabel;
+
+      dom.inputSekolah.value = state.form.sekolah;
+      dom.inputAlamat.value = state.form.alamat;
+      dom.inputSemester.value = state.form.semester;
+      dom.inputTahunPelajaran.value = state.form.tahunPelajaran;
+      populateSelectOptions(
+        dom.inputKelas,
+        dom.inputKelasCustom,
+        cfg.classOptions || [],
+        state.form.kelas
+      );
+      populateSelectOptions(
+        dom.inputWali,
+        dom.inputWaliCustom,
+        cfg.guardianOptions || [],
+        state.form.wali
+      );
+      dom.inputKriteriaLabel.value = state.form.kriteriaLabel;
+      dom.inputKriteriaNilai.value = state.form.kriteriaNilai;
+      dom.inputFormatOutput.value = state.form.formatOutput;
+      dom.inputExtraInstructions.value = state.form.extraInstructions;
+      dom.toggleAutoTerms.checked = state.autoTerms;
+    }
+
+    /**
+     * Menyusun teks prompt lengkap berbasis dokumen terlampir dan konfigurasi jenjang serta jumlah halaman aktif.
+     */
+    function buildFullPrompt() {
+      const cfg = JENJANG_CONFIGS[state.jenjang];
+      const useAuto = state.autoTerms;
+      const pageCount = state.pageCount;
+
+      const roleText = useAuto
+        ? `Anda adalah ${cfg.roleDesc}.`
+        : 'Anda adalah wali kelas sekolah menengah atas/kejuruan (SMA/SMK/MA) profesional sekaligus ahli analisis hasil belajar peserta didik.';
+
+      const learner = useAuto ? cfg.learnerTerm : 'siswa';
+      const learnerCap = useAuto ? cfg.learnerCap : 'Siswa';
+      const parent = useAuto ? cfg.parentTerm : 'orang tua/wali';
+      const parentCap = useAuto ? cfg.parentCap : 'Orang Tua/Wali';
+      const educator = useAuto ? cfg.educatorTerm : 'wali kelas';
+      const educatorCap = useAuto ? cfg.educatorCap : 'Wali Kelas';
+      const itemsPlural = useAuto ? cfg.itemPlural : 'mata pelajaran';
+      const itemsSingular = useAuto ? cfg.itemSingular : 'mata pelajaran';
+      const sourceDoc = useAuto ? cfg.sourceDocTerm : 'leger nilai rapor';
+      const nonAcademicCols = useAuto
+        ? cfg.nonAcademicColumns
+        : 'Kolom Jumlah, Rata-rata, Ranking, NIS/NISN, dan Kehadiran bukan mata pelajaran.';
+      const scoreNote = useAuto
+        ? cfg.scoreNote
+        : 'Jangan mengarang, mengisi, atau mengubah nilai. Nilai kosong tidak dihitung sebagai nol, tandai "belum tersedia".';
+      const analysisRule = useAuto
+        ? cfg.analysisRule
+        : 'Hitung rata-rata dari semua nilai mata pelajaran yang tersedia (2 angka desimal).';
+      const highLowRule = useAuto
+        ? cfg.highLowRule
+        : 'Tentukan tiga nilai tertinggi dan tiga nilai terendah. Jika ada nilai sama di batas tiga besar atau tiga terendah, tampilkan semua mata pelajaran dengan nilai tersebut. Satu mata pelajaran tidak boleh muncul di kedua daftar. Jika semua nilai sama atau mata pelajaran terlalu sedikit, jelaskan apa adanya.';
+      const strengthRule = useAuto
+        ? cfg.strengthRule
+        : 'Tentukan kekuatan akademik, mata pelajaran yang perlu diperkuat, dan rekomendasi pendampingan. Nilai rendah tidak berarti siswa tidak mampu.';
+
+      const schoolLabel = useAuto ? cfg.schoolLabel : 'Sekolah';
+      const classLabel = useAuto ? cfg.classLabel : 'Kelas';
+      const guardianLabel = useAuto ? cfg.guardianLabel : 'Wali kelas';
+      const criteriaLabel = state.form.kriteriaLabel.trim() || (useAuto ? cfg.defaultCriteriaLabel : 'KKTP');
+      const criteriaVal = state.form.kriteriaNilai.trim() || (useAuto ? cfg.defaultCriteriaValue : '75');
+      const outputFmt = state.form.formatOutput.trim() || formatOutputForPageCount(pageCount);
+
+      const page1Title = useAuto ? cfg.page1Title : 'PROFIL CAPAIAN BELAJAR SISWA';
+      const page1High = useAuto ? cfg.page1Highlight : 'Capaian Akademik Terbaik';
+      const page1Reinf = useAuto ? cfg.page1Reinforce : 'Mata Pelajaran yang Perlu Penguatan';
+      const page1ReinfAll = useAuto ? cfg.page1ReinforceAllMet : 'Fokus Pengembangan Berikutnya';
+      const page1CritCheck = useAuto ? cfg.page1CriteriaCheck : 'sudah mencapai KKTP';
+      const page1NoteTitle = useAuto ? cfg.page1NoteTitle : 'Catatan Wali Kelas';
+      const page1RecTitle = useAuto ? cfg.page1RecTitle : 'Rekomendasi Pengembangan';
+
+      const page2Title = useAuto ? cfg.page2Title : 'LEMBAR REFLEKSI SISWA';
+      const page2Q1 = useAuto ? cfg.page2Q1 : 'Bagaimana perasaanmu menjalani semester ini?';
+      const page2Opts = useAuto ? cfg.page2Options : '☐ Sangat menyenangkan ☐ Menyenangkan ☐ Biasa saja ☐ Masih banyak tantangan';
+      const page2Q2 = useAuto ? cfg.page2Q2 : 'Hal yang paling saya banggakan pada semester ini adalah ...';
+      const page2Q3 = useAuto ? cfg.page2Q3 : 'Mata pelajaran yang paling saya sukai adalah ...';
+      const page2Q4 = useAuto ? cfg.page2Q4 : 'Mata pelajaran yang masih terasa sulit bagi saya adalah ...';
+      const page2Q5 = useAuto ? cfg.page2Q5 : 'Kebiasaan belajar yang ingin saya perbaiki adalah ...';
+      const page2Q6 = useAuto ? cfg.page2Q6 : 'Target saya pada semester berikutnya adalah ...';
+
+      const page3Title = useAuto ? cfg.page3Title : 'LEMBAR REFLEKSI ORANG TUA';
+      const page3Q1 = useAuto ? cfg.page3Q1 : 'Bagaimana perkembangan belajar anak pada semester ini?';
+      const page3Opts = useAuto ? cfg.page3Options : '☐ Sangat baik ☐ Baik ☐ Cukup ☐ Perlu pendampingan lebih lanjut';
+      const page3Q2 = useAuto ? cfg.page3Q2 : 'Hal yang paling membanggakan dari anak saya semester ini adalah ...';
+      const page3Q3 = useAuto ? cfg.page3Q3 : 'Hal yang menurut kami masih perlu ditingkatkan atau didampingi adalah ...';
+      const page3Q4 = useAuto ? cfg.page3Q4 : 'Dukungan yang akan kami berikan kepada anak adalah ...';
+      const page3Q5 = useAuto ? cfg.page3Q5 : 'Harapan kami untuk perkembangan anak pada semester berikutnya adalah ...';
+
+      const page4Title = useAuto ? cfg.page4Title : 'PESAN DAN TANDA TANGAN';
+      const page4Parent = useAuto ? cfg.page4ParentBox : 'Ruang "Pesan Ayah/Bunda untuk Ananda"';
+      const page4Learner = useAuto ? cfg.page4LearnerBox : 'Ruang "Janji Belajarku"';
+      const page4Sign = useAuto ? cfg.page4SignLine : 'Tanda tangan orang tua/wali, siswa, dan wali kelas.';
+      const designExtra = useAuto ? cfg.designExtra : 'A4 portrait, profesional, modern, dan ramah anak.';
+
+      const layoutPlan = getPageLayoutPlan({
+        pageCount,
+        learner,
+        learnerCap,
+        parent,
+        parentCap,
+        educator,
+        educatorCap,
+        itemsPlural,
+        itemsSingular,
+        classLabel,
+        criteriaLabel,
+        criteriaVal,
+        page1Title,
+        page1High,
+        page1Reinf,
+        page1ReinfAll,
+        page1CritCheck,
+        page1NoteTitle,
+        page1RecTitle,
+        page2Title,
+        page2Q1,
+        page2Opts,
+        page2Q2,
+        page2Q3,
+        page2Q4,
+        page2Q5,
+        page2Q6,
+        page3Title,
+        page3Q1,
+        page3Opts,
+        page3Q2,
+        page3Q3,
+        page3Q4,
+        page3Q5,
+        page4Title,
+        page4Parent,
+        page4Learner,
+        page4Sign
+      });
+
+      const pageBreakRule = pageCount === 1
+        ? `Setiap ${learner} tepat 1 halaman, ${learner} berikutnya mulai di halaman baru.`
+        : `Setiap ${learner} tepat ${pageCount} halaman, ${learner} berikutnya mulai di halaman baru.`;
+
+      const extraBlock = state.form.extraInstructions.trim()
+        ? `\n### INSTRUKSI TAMBAHAN KHUSUS\n${state.form.extraInstructions.trim()}`
+        : '';
+
+      return `### PERAN
+${roleText}
+
+### TUGAS
+Olah file Excel ${sourceDoc} yang saya unggah menjadi Paket Laporan Refleksi ${learnerCap} dan ${parent} secara individual, dalam ${outputFmt}.
+${cfg.taskExtra}
+
+### DATA TETAP
+${schoolLabel}: ${state.form.sekolah.trim() || '[BELUM DIISI]'}
+Alamat: ${state.form.alamat.trim() || '[BELUM DIISI]'}
+Semester: ${state.form.semester.trim() || '[BELUM DIISI]'}
+Tahun pelajaran: ${state.form.tahunPelajaran.trim() || '[BELUM DIISI]'}
+${classLabel}: [${state.form.kelas.trim() || '-'}]
+${guardianLabel}: [${state.form.wali.trim() || '-'}]
+${criteriaLabel}: [${criteriaVal}]
+Jumlah halaman per ${learner}: [${pageCount} Halaman]
+
+### TAHAP 1: MEMBACA DAN MEMVALIDASI DATA
+Baca seluruh sheet dalam file Excel.
+Identifikasi nama ${learner}, ${classLabel.toLowerCase()}, ${itemsPlural}, dan nilai/capaian akhir.
+${nonAcademicCols}
+Periksa data kosong, duplikat, salah format, dan nilai tidak wajar.
+${scoreNote}
+Jika struktur ${sourceDoc} tidak jelas, atau ada data ganda atau janggal yang memengaruhi hasil, tanyakan dulu sebelum lanjut.
+Proses seluruh ${learner} tanpa terkecuali.
+
+### TAHAP 2: ANALISIS INDIVIDUAL
+${analysisRule}
+${highLowRule}
+${strengthRule}
+
+${layoutPlan.promptSections}
+
+### DESAIN DOKUMEN
+${designExtra}
+Warna dominan biru dan putih dengan aksen kuning.
+Judul dan tabel konsisten, tipografi mudah dibaca.
+Sediakan garis jawaban yang lapang untuk tulisan tangan.
+${pageBreakRule}
+Dokumen siap cetak dan dapat diedit.
+
+### KETENTUAN WAJIB
+Akurasi data adalah prioritas utama.
+Hanya bahas capaian belajar/${itemsPlural}. Jangan menyimpulkan sikap, keaktifan, kehadiran, atau kondisi keluarga.
+Jangan membuat kesimpulan yang tidak didukung data.
+Jangan menghakimi, memberi label negatif, atau membandingkan ${learner}.
+Catatan ${educator} harus berbeda sesuai profil capaian tiap ${learner}.
+Gunakan bahasa Indonesia yang baik, santun, dan memotivasi.
+${extraBlock}
+### VERIFIKASI SEBELUM MENYERAHKAN
+Cocokkan kembali nama, nilai/capaian, dan rata-rata dengan ${sourceDoc}.
+Periksa tata letak seluruh halaman (pastikan tepat ${pageCount} halaman per ${learner}).
+Laporkan jumlah ${learner} di ${sourceDoc}, jumlah paket yang dibuat, serta daftar data kosong, ganda, atau janggal.
+Mulai dengan membaca file Excel ${sourceDoc} yang saya unggah, lalu buat paket laporan lengkap untuk seluruh ${learner}.`;
+    }
+
+    /**
+     * Memperbarui isi textarea prompt dan statistik kata/karakter.
+     */
+    function updatePromptOutput() {
+      const promptText = buildFullPrompt();
+      dom.promptOutput.value = promptText;
+
+      const charCount = promptText.length;
+      const wordCount = promptText.trim() ? promptText.trim().split(/\s+/).length : 0;
+      dom.promptStats.textContent = `${charCount.toLocaleString('id-ID')} karakter • ${wordCount.toLocaleString('id-ID')} kata`;
+      renderReviewPanel();
+    }
+
+    /**
+     * Merender ringkasan struktur halaman per peserta didik sesuai jenjang dan jumlah halaman aktif.
+     */
+    function renderStructureCards() {
+      const cfg = JENJANG_CONFIGS[state.jenjang];
+      const useAuto = state.autoTerms;
+      const pageCount = state.pageCount;
+      const learnerCap = useAuto ? cfg.learnerCap : 'Siswa';
+      const parentCap = useAuto ? cfg.parentCap : 'Orang Tua/Wali';
+      const educatorCap = useAuto ? cfg.educatorCap : 'Wali Kelas';
+
+      if (dom.tabStructureLabel) {
+        dom.tabStructureLabel.textContent = `Struktur ${pageCount} Halaman / Peserta`;
+      }
+      if (dom.structureHeadingTitle) {
+        dom.structureHeadingTitle.textContent = `Arsitektur Paket Laporan Individual (Tepat ${pageCount} Halaman per Peserta Didik)`;
+      }
+      if (dom.structureBadgeRight) {
+        dom.structureBadgeRight.textContent = `A4 Portrait • ${pageCount} Hal/Peserta`;
+      }
+
+      dom.structureJenjangDesc.textContent = `Setiap ${learnerCap.toLowerCase()} mendapat tepat ${pageCount} halaman terstruktur (${cfg.shortName}), siap cetak A4 portrait dan dapat diedit dalam format .docx.`;
+
+      const layoutPlan = getPageLayoutPlan({
+        pageCount,
+        learner: useAuto ? cfg.learnerTerm : 'siswa',
+        learnerCap,
+        parent: useAuto ? cfg.parentTerm : 'orang tua/wali',
+        parentCap,
+        educator: useAuto ? cfg.educatorTerm : 'wali kelas',
+        educatorCap,
+        itemsPlural: useAuto ? cfg.itemPlural : 'mata pelajaran',
+        itemsSingular: useAuto ? cfg.itemSingular : 'mata pelajaran',
+        classLabel: useAuto ? cfg.classLabel : 'Kelas',
+        criteriaLabel: state.form.kriteriaLabel || cfg.defaultCriteriaLabel,
+        criteriaVal: state.form.kriteriaNilai || cfg.defaultCriteriaValue,
+        page1Title: useAuto ? cfg.page1Title : 'PROFIL CAPAIAN BELAJAR SISWA',
+        page1High: useAuto ? cfg.page1Highlight : 'Capaian Akademik Terbaik',
+        page1Reinf: useAuto ? cfg.page1Reinforce : 'Mata Pelajaran yang Perlu Penguatan',
+        page1ReinfAll: useAuto ? cfg.page1ReinforceAllMet : 'Fokus Pengembangan Berikutnya',
+        page1CritCheck: useAuto ? cfg.page1CriteriaCheck : 'sudah mencapai KKTP',
+        page1NoteTitle: useAuto ? cfg.page1NoteTitle : 'Catatan Wali Kelas',
+        page1RecTitle: useAuto ? cfg.page1RecTitle : 'Rekomendasi Pengembangan',
+        page2Title: useAuto ? cfg.page2Title : 'LEMBAR REFLEKSI SISWA',
+        page2Q1: useAuto ? cfg.page2Q1 : 'Bagaimana perasaanmu menjalani semester ini?',
+        page2Opts: useAuto ? cfg.page2Options : '☐ Sangat menyenangkan ☐ Menyenangkan ☐ Biasa saja ☐ Masih banyak tantangan',
+        page2Q2: useAuto ? cfg.page2Q2 : 'Hal yang paling saya banggakan pada semester ini adalah ...',
+        page2Q3: useAuto ? cfg.page2Q3 : 'Mata pelajaran yang paling saya sukai adalah ...',
+        page2Q4: useAuto ? cfg.page2Q4 : 'Mata pelajaran yang masih terasa sulit bagi saya adalah ...',
+        page2Q5: useAuto ? cfg.page2Q5 : 'Kebiasaan belajar yang ingin saya perbaiki adalah ...',
+        page2Q6: useAuto ? cfg.page2Q6 : 'Target saya pada semester berikutnya adalah ...',
+        page3Title: useAuto ? cfg.page3Title : 'LEMBAR REFLEKSI ORANG TUA',
+        page3Q1: useAuto ? cfg.page3Q1 : 'Bagaimana perkembangan belajar anak pada semester ini?',
+        page3Opts: useAuto ? cfg.page3Options : '☐ Sangat baik ☐ Baik ☐ Cukup ☐ Perlu pendampingan lebih lanjut',
+        page3Q2: useAuto ? cfg.page3Q2 : 'Hal yang paling membanggakan dari anak saya semester ini adalah ...',
+        page3Q3: useAuto ? cfg.page3Q3 : 'Hal yang menurut kami masih perlu ditingkatkan atau didampingi adalah ...',
+        page3Q4: useAuto ? cfg.page3Q4 : 'Dukungan yang akan kami berikan kepada anak adalah ...',
+        page3Q5: useAuto ? cfg.page3Q5 : 'Harapan kami untuk perkembangan anak pada semester berikutnya adalah ...',
+        page4Title: useAuto ? cfg.page4Title : 'PESAN DAN TANDA TANGAN',
+        page4Parent: useAuto ? cfg.page4ParentBox : 'Ruang "Pesan Ayah/Bunda untuk Ananda"',
+        page4Learner: useAuto ? cfg.page4LearnerBox : 'Ruang "Janji Belajarku"',
+        page4Sign: useAuto ? cfg.page4SignLine : 'Tanda tangan orang tua/wali, siswa, dan wali kelas.'
+      });
+
+      dom.structureCardsContainer.innerHTML = layoutPlan.cards
+        .map(
+          (p) => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${p.accent}">
+                ${p.num}
+              </span>
+              <span class="text-[11px] font-semibold text-slate-500">Page Break per Peserta</span>
+            </div>
+            <h4 class="text-sm font-bold text-brandBlue-950">${p.title}</h4>
+            <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
+              ${p.items.map((item) => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    /**
+     * Menyalin isi prompt lengkap ke clipboard dengan fallback aman.
+     */
+    function copyPromptToClipboard() {
+      if (!ensureUnlocked()) return;
+      const text = dom.promptOutput.value;
+      if (!text) return;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast('Prompt lengkap berhasil disalin ke clipboard!'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        dom.promptOutput.focus();
+        dom.promptOutput.select();
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast('Prompt lengkap berhasil disalin ke clipboard!');
+        } else {
+          showToast('Gagal menyalin otomatis. Silakan salin manual dari kotak teks.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal menyalin otomatis. Silakan salin manual dari kotak teks.', 'error');
+      }
+    }
+
+    /**
+     * Mengatur ulang seluruh konfigurasi kembali ke default SMA MELAWI.
+     */
+    function resetToDefaultSmaMelawi() {
+      if (!ensureUnlocked()) return;
+      const cfg = JENJANG_CONFIGS.sma;
+      state.jenjang = 'sma';
+      state.autoTerms = true;
+      state.pageCount = 4;
+      state.form = {
+        sekolah: cfg.defaultSchool,
+        alamat: cfg.defaultAddress,
+        semester: cfg.defaultSemester,
+        tahunPelajaran: cfg.defaultYear,
+        kelas: cfg.defaultClass,
+        wali: cfg.defaultGuardian,
+        kriteriaLabel: cfg.defaultCriteriaLabel,
+        kriteriaNilai: cfg.defaultCriteriaValue,
+        formatOutput: formatOutputForPageCount(4),
+        extraInstructions: ''
+      };
+
+      syncFormFromState();
+      renderJenjangButtons();
+      renderPageCountButtons();
+      renderStructureCards();
+      updatePromptOutput();
+      showToast('Dikembalikan ke default: SMA MELAWI (Kelas XII, KKTP 75, 4 Halaman)');
+    }
+
+    /**
+     * Merender tab Peninjauan Hasil: ringkasan DATA TETAP, checklist validasi, dan mockup halaman laporan.
+     */
+    function renderReviewPanel() {
+      if (!dom.reviewSummaryCards || !dom.reviewChecklist || !dom.reviewMockupPages) return;
+
+      const cfg = JENJANG_CONFIGS[state.jenjang];
+      const useAuto = state.autoTerms;
+      const pageCount = state.pageCount;
+
+      const schoolLabel = useAuto ? cfg.schoolLabel : 'Sekolah';
+      const classLabel = useAuto ? cfg.classLabel : 'Kelas';
+      const guardianLabel = useAuto ? cfg.guardianLabel : 'Wali kelas';
+      const learnerCap = useAuto ? cfg.learnerCap : 'Siswa';
+      const parentCap = useAuto ? cfg.parentCap : 'Orang Tua/Wali';
+      const educatorCap = useAuto ? cfg.educatorCap : 'Wali Kelas';
+      const itemsCap = (useAuto ? cfg.itemSingular : 'mata pelajaran').replace(/^./, (c) => c.toUpperCase());
+
+      const sekolahVal = state.form.sekolah.trim();
+      const alamatVal = state.form.alamat.trim();
+      const semesterVal = state.form.semester.trim();
+      const tahunVal = state.form.tahunPelajaran.trim();
+      const kelasVal = state.form.kelas.trim();
+      const waliVal = state.form.wali.trim();
+      const kriteriaLabel = state.form.kriteriaLabel.trim() || cfg.defaultCriteriaLabel;
+      const kriteriaNilai = state.form.kriteriaNilai.trim() || cfg.defaultCriteriaValue;
+
+      dom.reviewSummaryCards.innerHTML = `
+        <div class="rounded-xl border border-blue-100 bg-white p-3.5 shadow-2xs">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Jenjang &amp; Periode</p>
+          <p class="text-sm font-extrabold text-brandBlue-950 mt-1">${cfg.shortName}</p>
+          <p class="text-xs text-slate-600 mt-0.5">Semester ${semesterVal || '-'} • ${tahunVal || '-'}</p>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-white p-3.5 shadow-2xs">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${classLabel} &amp; ${guardianLabel}</p>
+          <p class="text-sm font-extrabold text-brandBlue-950 mt-1">${kelasVal || '[Belum diisi]'}</p>
+          <p class="text-xs text-slate-600 mt-0.5 truncate">${waliVal || '[Belum diisi]'}</p>
+        </div>
+        <div class="rounded-xl border border-blue-100 bg-white p-3.5 shadow-2xs">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ketuntasan &amp; Halaman</p>
+          <p class="text-sm font-extrabold text-brandBlue-950 mt-1">${kriteriaLabel}: ${kriteriaNilai}</p>
+          <p class="text-xs text-slate-600 mt-0.5">${pageCount} Halaman / ${learnerCap} (.docx)</p>
+        </div>
+      `;
+
+      const checks = [
+        {
+          ok: Boolean(sekolahVal && alamatVal),
+          text: sekolahVal && alamatVal
+            ? `Identitas ${schoolLabel.toLowerCase()} & alamat sudah lengkap (${sekolahVal}).`
+            : `Lengkapi ${schoolLabel.toLowerCase()} dan alamat agar kop/identitas laporan tidak kosong.`
+        },
+        {
+          ok: Boolean(semesterVal && tahunVal),
+          text: `Periode aktif tercatat: Semester ${semesterVal || '-'}, Tahun Pelajaran ${tahunVal || '-'}.`
+        },
+        {
+          ok: Boolean(kelasVal && waliVal),
+          text: kelasVal && waliVal
+            ? `${classLabel} (${kelasVal}) dan ${guardianLabel} (${waliVal}) sudah terpilih.`
+            : `Pilih atau ketik ${classLabel.toLowerCase()} dan ${guardianLabel.toLowerCase()} terlebih dahulu.`
+        },
+        {
+          ok: true,
+          text: `Aturan anti-halusinasi & validasi leger aktif (${pageCount} halaman/peserta, bahasa santun, tanpa membandingkan).`
+        }
+      ];
+
+      const missingCount = checks.filter((c) => !c.ok).length;
+      if (dom.reviewReadinessBadge) {
+        if (missingCount === 0) {
+          dom.reviewReadinessBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          dom.reviewReadinessBadge.textContent = 'Siap Digunakan';
+        } else {
+          dom.reviewReadinessBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+          dom.reviewReadinessBadge.textContent = `${missingCount} Data Perlu Dilengkapi`;
+        }
+      }
+
+      dom.reviewChecklist.innerHTML = checks
+        .map(
+          (item) => `
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-bold shrink-0 ${
+              item.ok ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'
+            }">${item.ok ? '✓' : '!'}</span>
+            <span>${item.text}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      if (dom.reviewMockupMeta) {
+        dom.reviewMockupMeta.textContent = `Semester ${semesterVal || '-'} • ${pageCount} Halaman/Peserta`;
+      }
+
+      const page1Title = useAuto ? cfg.page1Title : 'PROFIL CAPAIAN BELAJAR SISWA';
+      const page1High = useAuto ? cfg.page1Highlight : 'Capaian Akademik Terbaik';
+      const page1Reinf = useAuto ? cfg.page1Reinforce : 'Mata Pelajaran yang Perlu Penguatan';
+      const page1NoteTitle = useAuto ? cfg.page1NoteTitle : 'Catatan Wali Kelas';
+      const page2Title = useAuto ? cfg.page2Title : 'LEMBAR REFLEKSI SISWA';
+      const page2Q1 = useAuto ? cfg.page2Q1 : 'Bagaimana perasaanmu menjalani semester ini?';
+      const page2Opts = useAuto ? cfg.page2Options : '☐ Sangat menyenangkan ☐ Menyenangkan ☐ Biasa saja ☐ Masih banyak tantangan';
+      const page3Title = useAuto ? cfg.page3Title : 'LEMBAR REFLEKSI ORANG TUA';
+      const page3Q1 = useAuto ? cfg.page3Q1 : 'Bagaimana perkembangan belajar anak pada semester ini?';
+      const page3Opts = useAuto ? cfg.page3Options : '☐ Sangat baik ☐ Baik ☐ Cukup ☐ Perlu pendampingan lebih lanjut';
+      const page4Title = useAuto ? cfg.page4Title : 'PESAN DAN TANDA TANGAN';
+
+      const page1Mockup = `
+        <div class="rounded-xl border-2 border-brandBlue-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brandYellow-400 pb-2.5">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-brandBlue-700">${sekolahVal || 'NAMA SEKOLAH'} • ${alamatVal || 'Alamat'}</p>
+              <h5 class="text-sm font-extrabold text-brandBlue-950">${page1Title}</h5>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-brandBlue-900 text-brandYellow-300 text-[10px] font-bold">
+              Halaman 1 • Semester ${semesterVal || '-'} (${tahunVal || '-'})
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+            <div><span class="text-slate-400">Nama ${learnerCap}:</span> <span class="font-semibold text-slate-700">[Dari Leger Excel]</span></div>
+            <div><span class="text-slate-400">${classLabel}:</span> <span class="font-semibold text-slate-700">${kelasVal || '-'}</span></div>
+            <div><span class="text-slate-400">${kriteriaLabel}:</span> <span class="font-semibold text-slate-700">${kriteriaNilai}</span></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
+            <div class="rounded-lg border border-slate-200 p-2.5">
+              <p class="font-bold text-brandBlue-900 mb-1.5">${page1High}</p>
+              <div class="space-y-1 text-slate-600">
+                <div class="flex justify-between border-b border-slate-100 pb-1"><span>1. ${itemsCap} Unggulan A</span><span class="font-mono font-semibold">[Nilai/Capaian]</span></div>
+                <div class="flex justify-between"><span>2. ${itemsCap} Unggulan B</span><span class="font-mono font-semibold">[Nilai/Capaian]</span></div>
+              </div>
+            </div>
+            <div class="rounded-lg border border-slate-200 p-2.5">
+              <p class="font-bold text-brandBlue-900 mb-1.5">${page1Reinf}</p>
+              <div class="space-y-1 text-slate-600">
+                <div class="flex justify-between border-b border-slate-100 pb-1"><span>1. ${itemsCap} Fokus 1</span><span class="font-mono font-semibold">[Nilai/Capaian]</span></div>
+                <div class="flex justify-between"><span>2. ${itemsCap} Fokus 2</span><span class="font-mono font-semibold">[Nilai/Capaian]</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-lg bg-brandYellow-50/80 border border-brandYellow-200 p-2.5 text-[11px] text-slate-700">
+            <span class="font-bold text-brandBlue-950">${page1NoteTitle} (maks. 100 kata):</span> Ringkasan personal berbasis data capaian aktual ${learnerCap.toLowerCase()}, keunggulan, langkah penguatan, serta saran untuk ${learnerCap.toLowerCase()}, pendidik, dan ${parentCap.toLowerCase()}.
+          </div>
+        </div>
+      `;
+
+      const page2Mockup = `
+        <div class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <h5 class="text-xs font-extrabold text-brandBlue-950">${page2Title}</h5>
+            <span class="text-[10px] font-bold text-brandBlue-700">Semester ${semesterVal || '-'}</span>
+          </div>
+          <p class="text-[11px] font-semibold text-slate-800">1. ${page2Q1}</p>
+          <p class="text-[11px] text-slate-600">${page2Opts}</p>
+          <div class="space-y-2 pt-1 text-[11px] text-slate-600">
+            <div>2–6. Butir refleksi ${learnerCap.toLowerCase()} (kebanggaan, mata pelajaran/kegiatan disukai &amp; menantang, kebiasaan belajar, target semester depan)</div>
+            <div class="border-b border-dashed border-slate-300 h-4"></div>
+            <div class="border-b border-dashed border-slate-300 h-4"></div>
+          </div>
+        </div>
+      `;
+
+      const page3And4Mockup = `
+        <div class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <h5 class="text-xs font-extrabold text-brandBlue-950">${page3Title} &amp; ${page4Title}</h5>
+            <span class="text-[10px] font-bold text-brandBlue-700">${guardianLabel}: ${waliVal || '-'}</span>
+          </div>
+          <p class="text-[11px] font-semibold text-slate-800">1. ${page3Q1}</p>
+          <p class="text-[11px] text-slate-600">${page3Opts}</p>
+          <p class="text-[11px] text-slate-600">2–5. Refleksi ${parentCap.toLowerCase()} (hal membanggakan, pendampingan, dukungan rumah, harapan semester depan) + kolom nama ${parentCap.toLowerCase()} kosong untuk diisi.</p>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center text-[10px] text-slate-600">
+            <div class="border border-dashed border-slate-300 rounded p-2">
+              <p class="font-bold text-brandBlue-950 mb-5">${parentCap}</p>
+              <p>( ............................ )</p>
+            </div>
+            <div class="border border-dashed border-slate-300 rounded p-2">
+              <p class="font-bold text-brandBlue-950 mb-5">${learnerCap}</p>
+              <p>( ............................ )</p>
+            </div>
+            <div class="border border-dashed border-slate-300 rounded p-2">
+              <p class="font-bold text-brandBlue-950 mb-5">${educatorCap}</p>
+              <p class="font-semibold text-slate-800">${waliVal || '..........................'}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (pageCount === 1 || pageCount === 2) {
+        dom.reviewMockupPages.innerHTML = page1Mockup + page3And4Mockup;
+      } else {
+        dom.reviewMockupPages.innerHTML = page1Mockup + page2Mockup + page3And4Mockup;
+      }
+    }
+
+    /**
+     * Mengatur perpindahan tab antara Pratinjau Prompt, Struktur Halaman, dan Peninjauan Hasil.
+     */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      const isPrompt = tabName === 'prompt';
+      const isStructure = tabName === 'structure';
+      const isReview = tabName === 'review';
+
+      const activeCls = 'px-4 py-2.5 rounded-t-xl text-sm font-bold bg-white text-brandBlue-900 border-t border-l border-r border-slate-200 -mb-px flex items-center gap-2 cursor-pointer';
+      const inactiveCls = 'px-4 py-2.5 rounded-t-xl text-sm font-semibold text-slate-600 hover:text-brandBlue-800 hover:bg-white/60 transition flex items-center gap-2 cursor-pointer';
+
+      dom.tabPrompt.setAttribute('aria-selected', String(isPrompt));
+      dom.tabStructure.setAttribute('aria-selected', String(isStructure));
+      if (dom.tabReview) dom.tabReview.setAttribute('aria-selected', String(isReview));
+
+      dom.tabPrompt.className = isPrompt ? activeCls : inactiveCls;
+      dom.tabStructure.className = isStructure ? activeCls : inactiveCls;
+      if (dom.tabReview) dom.tabReview.className = isReview ? activeCls : inactiveCls;
+
+      dom.panelPrompt.classList.toggle('hidden', !isPrompt);
+      dom.panelStructure.classList.toggle('hidden', !isStructure);
+      if (dom.panelReview) {
+        dom.panelReview.classList.toggle('hidden', !isReview);
+        if (isReview) renderReviewPanel();
+      }
+    }
+
+    /**
+     * Menghubungkan event listener untuk seluruh input dan tombol.
+     */
+    function bindEvents() {
+      if (dom.topAccessForm) {
+        dom.topAccessForm.addEventListener('submit', handleTopAccessSubmit);
+      }
+      if (dom.btnToggleTopPassword) {
+        dom.btnToggleTopPassword.addEventListener('click', toggleTopPasswordVisibility);
+      }
+      if (dom.btnLockAccess) {
+        dom.btnLockAccess.addEventListener('click', () => {
+          setAccessLockState(false);
+          if (dom.topAccessFeedback) {
+            dom.topAccessFeedback.classList.add('hidden');
+            dom.topAccessFeedback.textContent = '';
+          }
+          if (dom.inputTopAccessCode) dom.inputTopAccessCode.focus();
+          showToast('Akses aplikasi telah dikunci kembali.');
+        });
+      }
+
+      const fieldBindings = [
+        [dom.inputSekolah, 'sekolah'],
+        [dom.inputAlamat, 'alamat'],
+        [dom.inputTahunPelajaran, 'tahunPelajaran'],
+        [dom.inputKriteriaLabel, 'kriteriaLabel'],
+        [dom.inputKriteriaNilai, 'kriteriaNilai'],
+        [dom.inputFormatOutput, 'formatOutput'],
+        [dom.inputExtraInstructions, 'extraInstructions']
+      ];
+
+      fieldBindings.forEach(([el, key]) => {
+        el.addEventListener('input', (e) => {
+          state.form[key] = e.target.value;
+          updatePromptOutput();
+          if (key === 'kriteriaLabel') {
+            renderStructureCards();
+          }
+        });
+      });
+
+      dom.inputSemester.addEventListener('change', (e) => {
+        state.form.semester = e.target.value;
+        updatePromptOutput();
+      });
+
+      function bindSelectWithCustom(selectEl, customEl, stateKey) {
+        if (!selectEl) return;
+        selectEl.addEventListener('change', (e) => {
+          if (e.target.value === '__CUSTOM__') {
+            if (customEl) {
+              customEl.classList.remove('hidden');
+              customEl.focus();
+              state.form[stateKey] = customEl.value;
+            }
+          } else {
+            if (customEl) {
+              customEl.classList.add('hidden');
+              customEl.value = '';
+            }
+            state.form[stateKey] = e.target.value;
+          }
+          updatePromptOutput();
+        });
+
+        if (customEl) {
+          customEl.addEventListener('input', (e) => {
+            if (selectEl.value === '__CUSTOM__') {
+              state.form[stateKey] = e.target.value;
+              updatePromptOutput();
+            }
+          });
+        }
+      }
+
+      bindSelectWithCustom(dom.inputKelas, dom.inputKelasCustom, 'kelas');
+      bindSelectWithCustom(dom.inputWali, dom.inputWaliCustom, 'wali');
+
+      if (dom.pageCountSelector) {
+        dom.pageCountSelector.querySelectorAll('.page-count-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectPageCount(btn.getAttribute('data-page-count'));
+          });
+        });
+      }
+
+      dom.toggleAutoTerms.addEventListener('change', (e) => {
+        state.autoTerms = e.target.checked;
+        renderStructureCards();
+        updatePromptOutput();
+        showToast(
+          state.autoTerms
+            ? 'Penyesuaian istilah otomatis per jenjang diaktifkan.'
+            : 'Istilah standar dokumen SMA/SMK/MA digunakan.'
+        );
+      });
+
+      dom.tabPrompt.addEventListener('click', () => switchTab('prompt'));
+      dom.tabStructure.addEventListener('click', () => switchTab('structure'));
+      if (dom.tabReview) dom.tabReview.addEventListener('click', () => switchTab('review'));
+
+      dom.btnCopyPrompt.addEventListener('click', copyPromptToClipboard);
+      dom.btnCopyTop.addEventListener('click', copyPromptToClipboard);
+      if (dom.btnCopyFromReview) dom.btnCopyFromReview.addEventListener('click', copyPromptToClipboard);
+      dom.btnResetDefault.addEventListener('click', resetToDefaultSmaMelawi);
+    }
+
+    // Inisialisasi aplikasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      syncFormFromState();
+      renderJenjangButtons();
+      renderPageCountButtons();
+      renderStructureCards();
+      renderReviewPanel();
+      updatePromptOutput();
+      bindEvents();
+      setAccessLockState(false);
+    });
+  </script>
+</body>
+</html>
